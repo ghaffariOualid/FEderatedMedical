@@ -1,0 +1,310 @@
+# ==============================================================================
+# COMPREHENSIVE .gitignore - Python / ML / Docker / Dev Environment
+# ==============================================================================
+
+# ============================================================================
+# 1. PYTHON / PIP
+# ============================================================================
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+build/
+develop-eggs/
+dist/
+downloads/
+eggs/
+.eggs/
+lib/
+lib64/
+parts/
+sdist/
+var/
+wheels/
+pip-wheel-metadata/
+share/python-wheels/
+*.egg-info/
+.installed.cfg
+*.egg
+MANIFEST
+pip-log.txt
+pip-delete-this-directory.txt
+
+# ============================================================================
+# 2. VIRTUAL ENVIRONMENTS
+# ============================================================================
+.venv/
+venv/
+env/
+ENV/
+env.bak/
+venv.bak/
+.env
+.env.local
+.env.*.local
+
+# ============================================================================
+# 3. IDE & EDITORS
+# ============================================================================
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+.DS_Store
+.project
+.pydevproject
+.settings/
+*.sublime-project
+*.sublime-workspace
+.vim/
+.netrwhist
+*.swp
+*.orig
+.atom/
+.history/
+.c9/
+
+# ============================================================================
+# 4. JUPYTER / NOTEBOOKS
+# ============================================================================
+.ipynb_checkpoints/
+*.ipynb
+.jupyter/
+*.nbstripout
+
+# ============================================================================
+# 5. TESTING & COVERAGE
+# ============================================================================
+.tox/
+.coverage
+.coverage.*
+.cache
+nosetests.xml
+coverage.xml
+*.cover
+*.py,cover
+.hypothesis/
+.pytest_cache/
+htmlcov/
+.nose*
+
+# ============================================================================
+# 6. MACHINE LEARNING / DATA SCIENCE
+# ============================================================================
+*.pkl
+*.pickle
+*.npy
+*.npz
+*.joblib
+*.hdf5
+*.h5
+*.pt
+*.pth
+*.onnx
+models/
+checkpoints/
+.cache/
+huggingface_hub_cache/
+transformers_cache/
+datasets_cache/
+data/
+*.csv
+*.json
+results/
+logs/
+runs/
+outputs/
+artifacts/
+wandb/
+
+# ============================================================================
+# 7. DOCKER / CONTAINERIZATION
+# ============================================================================
+.dockerignore
+docker-compose.override.yml
+.docker/
+
+# ============================================================================
+# 8. KAFKA / MESSAGE BROKERS
+# ============================================================================
+kafka-logs/
+zookeeper-logs/
+broker-logs/
+consumer-lag/
+
+# ============================================================================
+# 9. FLOWER / FEDERATED LEARNING
+# ============================================================================
+.flwr/
+flower-*.log
+client-*.log
+server-*.log
+rounds/
+aggregation/
+
+# ============================================================================
+# 10. DOCUMENTATION
+# ============================================================================
+docs/_build/
+docs/.sphinx/
+*.md~
+*.rst~
+site/
+
+# ============================================================================
+# 11. GIT / VERSION CONTROL
+# ============================================================================
+.git/
+.gitmodules
+*.patch
+*.diff
+
+# ============================================================================
+# 12. OS SPECIFIC
+# ============================================================================
+# macOS
+.DS_Store
+.AppleDouble
+.LSOverride
+._*
+.Spotlight-V100
+.Trashes
+Icon
+ehthumbs.db
+
+# Windows
+Thumbs.db
+Desktop.ini
+$RECYCLE.BIN/
+*.lnk
+.windows/
+
+# Linux
+.Trash-*
+.directory
+
+# ============================================================================
+# 13. PACKAGE MANAGERS
+# ============================================================================
+poetry.lock
+Pipfile.lock
+yarn.lock
+package-lock.json
+npm-debug.log*
+yarn-error.log*
+
+# ============================================================================
+# 14. BUILD ARTIFACTS
+# ============================================================================
+*.o
+*.a
+*.so
+*.dylib
+*.dll
+*.exe
+*.out
+
+# ============================================================================
+# 15. TEMPORARY FILES
+# ============================================================================
+*.tmp
+*.temp
+*.bak
+*.backup
+*~
+.~*
+#*#
+*#
+*.swp
+*.swo
+.#*
+.vimrc
+.tmux.conf
+
+# ============================================================================
+# 16. LOGS
+# ============================================================================
+*.log
+logs/
+*.log.*
+debug.log
+info.log
+error.log
+warning.log
+
+# ============================================================================
+# 17. DATABASE / CACHE
+# ============================================================================
+*.db
+*.sqlite
+*.sqlite3
+*.dbm
+.cache/
+node_modules/
+
+# ============================================================================
+# 18. SENSITIVE DATA
+# ============================================================================
+secrets.json
+credentials.json
+config.secrets.json
+private_key*
+*.pem
+*.key
+.aws/
+.ssh/
+
+# ============================================================================
+# 19. BENCHMARKS / PROFILING
+# ============================================================================
+*.prof
+*.profile
+profile_*.txt
+benchmark_results/
+*.stats
+
+# ============================================================================
+# 20. MISC DEVELOPMENT
+# ============================================================================
+.mypy_cache/
+.dmypy.json
+dmypy.json
+.pyre/
+.pdm.toml
+__pypackages__/
+.pylint.d/
+.ruff_cache/
+
+# ============================================================================
+# 21. PROJECT SPECIFIC - FEDERATED LEARNING
+# ============================================================================
+squad_dataset/
+processed_data/
+model_checkpoints/
+fhe_contexts/
+encrypted_updates/
+aggregated_results/
+client_metrics/
+evaluation_results/
+debug_outputs/
+
+# ============================================================================
+# 22. CI/CD
+# ============================================================================
+.github/workflows/*
+.gitlab-ci/
+.travis.yml
+.circleci/
+tox.ini
+
+# ============================================================================
+# 23. KEEP IMPORTANT FILES
+# ============================================================================
+!.gitkeep
+!.env.example
+!README.md
+!requirements.txt
+!docker-compose.yml
+!Dockerfile

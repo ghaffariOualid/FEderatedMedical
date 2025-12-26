@@ -1,0 +1,73 @@
+# ==============================================================================
+# DÉPENDANCES PYTHON - PROJET FEDERATED LEARNING AVEC FHE
+# ==============================================================================
+# Généré le: 26 Décembre 2025
+# Python version: 3.11
+# Environnement: Production/Académique
+#
+# INSTALLATION:
+#   pip install -r requirements.txt
+#
+# NOTES:
+#   - Versions fixées pour reproductibilité
+#   - torch installé via index CPU (optimisé taille)
+#   - tenseal nécessite compilation (peut être long)
+# ==============================================================================
+
+# Deep Learning Framework
+torch==2.1.0
+torchvision==0.16.0
+
+# Transformers et NLP
+transformers==4.36.0
+peft==0.7.0
+datasets==2.14.0
+accelerate==0.24.0
+sentencepiece==0.1.99
+tokenizers==0.15.0
+
+# Chiffrement Homomorphe (FHE)
+tenseal==0.3.16
+
+# Communication Distribuée
+kafka-python==2.0.2
+
+# Dashboard et Visualisation
+streamlit==1.28.0
+pandas==2.0.0
+plotly==5.18.0
+
+# Métriques et Évaluation
+rouge-score==0.1.2
+scikit-learn==1.3.2
+scipy==1.11.4
+
+# Utilitaires
+safetensors==0.4.0
+numpy==1.24.3
+psutil==5.9.6
+
+# Flower (optionnel - non utilisé actuellement)
+flwr==1.8.0
+
+# ==============================================================================
+# NOTES TECHNIQUES
+# ==============================================================================
+# 
+# TenSEAL:
+#   Bibliothèque C++ avec bindings Python pour Microsoft SEAL.
+#   Installation peut nécessiter:
+#     - build-essential (Linux)
+#     - Visual Studio Build Tools (Windows)
+#     - Xcode Command Line Tools (macOS)
+#
+# Kafka:
+#   Nécessite serveur Kafka en cours d'exécution.
+#   Voir docker-compose.yml pour configuration serveur.
+#
+# Torch:
+#   Version CPU uniquement pour réduire taille.
+#   Pour GPU: utiliser index https://download.pytorch.org/whl/cu118
+#
+# ==============================================================================
+

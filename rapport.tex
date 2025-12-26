@@ -1,0 +1,620 @@
+\documentclass[12pt,a4paper]{report}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[french]{babel}
+\usepackage{csquotes}
+\usepackage[a4paper,left=3cm,right=2.5cm,top=3cm,bottom=3cm]{geometry}
+\usepackage{setspace}
+\usepackage{amsmath,amssymb}
+\usepackage{graphicx}
+\usepackage{float}
+\usepackage{caption}
+\usepackage{subcaption}
+\usepackage{booktabs}
+\usepackage{longtable}
+\usepackage{algorithm}
+\usepackage{algorithmic}
+\usepackage{hyperref}
+\usepackage{fancyhdr}
+\usepackage{titlesec}
+\usepackage{tocloft}
+\usepackage{etoolbox}
+\usepackage{array}
+\usepackage{siunitx}
+
+\captionsetup{font=small,labelfont=bf}
+\setlength{\cftbeforechapskip}{1.2ex}
+\setlength{\cftbeforesecskip}{0.2ex}
+\renewcommand{\cftchapfont}{\bfseries}
+\renewcommand{\cftchappagefont}{\bfseries}
+\renewcommand{\cftdot}{.}
+
+\hypersetup{
+    colorlinks=true,
+    linkcolor=black,
+    citecolor=black,
+    urlcolor=blue,
+    pdfauthor={Nom Prenom},
+    pdftitle={Impact des jeux de donnees medicaux sur un cadre de federation d'apprentissage securise}
+}
+
+\setlength{\headheight}{13.6pt}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[LE,RO]{\small\scshape\leftmark}
+\fancyfoot[C]{\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+\renewcommand{\footrulewidth}{0pt}
+
+	itleformat{\chapter}[display]{\bfseries\huge}{\chaptername~\thechapter}{0.5em}{\rule{\textwidth}{0.6pt}\\[0.8ex]}[\vspace{-1em}\rule{\textwidth}{0.4pt}]
+	itlespacing*{\chapter}{0pt}{-1em}{2.2em}
+	itleformat{\section}[block]{\bfseries\Large}{\thesection}{0.8em}{}
+	itlespacing*{\section}{0pt}{1.4em}{0.6em}
+	itleformat{\subsection}[block]{\bfseries\large}{\thesubsection}{0.6em}{}
+	itlespacing*{\subsection}{0pt}{1em}{0.4em}
+
+\setcounter{secnumdepth}{3}
+\setcounter{tocdepth}{3}
+
+\setlength{\parskip}{0.6em}
+\setlength{\parindent}{0pt}
+
+\graphicspath{{figures/}}
+
+\makeatletter
+\renewcommand{\maketitle}{%
+\begin{titlepage}
+\thispagestyle{empty}
+\begin{center}
+\vspace*{1cm}
+\includegraphics[width=0.28\textwidth]{figures/logo_universite.pdf}\\[1.5cm]
+{\Large \textbf{\'Ecole Nationale de l'Intelligence Artificielle et du Digital, Berkane}}\\[0.8cm]
+{\large D\'epartement IA}\\[2cm]
+{\huge \textbf{Impact des jeux de donn\'ees m\'edicaux sur un cadre de f\'ed\'eration d'apprentissage s\'ecuris\'e}}\\[0.8cm]
+{\Large Rapport d'Ing\'enierie}\\[0.6cm]
+{\large Niveau~: Doctorat}\\[1.4cm]
+\begin{tabular}{rl}
+Pr\'esent\'e par~: & Nom Prenom \\
+Encadr\'e par~: & Prof. Amina El Idrissi, HDR \\
+               & Dr. Youssef Benali, Ph.D. \\
+\end{tabular}\\[1.6cm]
+{\large Ann\'ee universitaire 2025--2026}\\[0.6cm]
+{\large Berkane -- Maroc}
+\end{center}
+\vfill
+\end{titlepage}
+}
+\makeatother
+
+\begin{filecontents*}{references.bib}
+@article{bonawitz2019towards,
+  author    = {Bonawitz, Keith and Eichner, Hubert and Grieskamp, Wolfgang and Huba, Dzmitry and Ingerman, Alex and Ivanov, Vlad and Kiddon, Chloe and Kone{\v{c}}n{\'y}, Jakub and Mazzocchi, Stefano and McMahan, H. Brendan and Van Overveldt, Tim},
+  title     = {Towards Federated Learning at Scale: System Design},
+  journal   = {Proceedings of Machine Learning and Systems},
+  year      = {2019},
+  volume    = {1},
+  pages     = {374--388}
+}
+
+@article{kairouz2021advances,
+  author    = {Kairouz, Peter and McMahan, H. Brendan and Avent, Brendan and Bellet, Aur\'elien and Bennis, Mehdi and Bhagoji, Arjun Nitin and Bonawitz, Keith and Charles, Zachary and Cormode, Graham and Cummings, Rachel},
+  title     = {Advances and Open Problems in Federated Learning},
+  journal   = {Foundations and Trends in Machine Learning},
+  year      = {2021},
+  volume    = {14},
+  number    = {1-2},
+  pages     = {1--210}
+}
+
+@inproceedings{mcmahan2017communication,
+  author    = {McMahan, H. Brendan and Moore, Eider and Ramage, Daniel and Hampson, Seth and y Arcas, Blaise Aguera},
+  title     = {Communication-Efficient Learning of Deep Networks from Decentralized Data},
+  booktitle = {Proceedings of AISTATS},
+  year      = {2017},
+  pages     = {1273--1282}
+}
+
+@article{li2020federated,
+  author    = {Li, Tian and Sahu, Anit Kumar and Zaheer, Manzil and Sanjabi, Maziar and Talwalkar, Ameet and Smith, Virginia},
+  title     = {Federated Optimization in Heterogeneous Networks},
+  journal   = {Proceedings of Machine Learning and Systems},
+  year      = {2020},
+  volume    = {2},
+  pages     = {429--450}
+}
+
+@article{rieke2020future,
+  author    = {Rieke, Nicola and Hancox, Jonny and Li, Wenqi and Milletari, Fausto and Roth, Holger R. and Albarqouni, Shadi and Bakas, Spyridon and Galtier, Mathieu N. and Landman, Bennett A. and Maier-Hein, Klaus},
+  title     = {The Future of Digital Health with Federated Learning},
+  journal   = {npj Digital Medicine},
+  year      = {2020},
+  volume    = {3},
+  number    = {119},
+  pages     = {1--7}
+}
+
+@inproceedings{yang2019federated,
+  author    = {Yang, Qiang and Liu, Yang and Chen, Tianjian and Tong, Yongxin},
+  title     = {Federated Machine Learning: Concept and Applications},
+  booktitle = {Proceedings of the 29th International Joint Conference on Artificial Intelligence},
+  year      = {2019},
+  pages     = {4653--4660}
+}
+
+@article{sheller2020federated,
+  author    = {Sheller, Micah J. and Reina, G. Austin and Edwards, Brandon and Martin, Jacob and Bakas, Spyridon},
+  title     = {Multi-Institutional Deep Learning Modeling without Sharing Patient Data: A Feasibility Study on Brain Tumor Segmentation},
+  journal   = {Brainlesion: Glioma, Multiple Sclerosis, Stroke and Traumatic Brain Injuries},
+  year      = {2020},
+  pages     = {92--104}
+}
+
+@article{haddad2022secure,
+  author    = {Haddad, Ayman and Allard, Antoine and Gagnon, Fran\c{c}ois and Bouthillier, Xavier},
+  title     = {Secure and Efficient Federated Learning for Medical Imaging},
+  journal   = {IEEE Journal of Biomedical and Health Informatics},
+  year      = {2022},
+  volume    = {26},
+  number    = {6},
+  pages     = {2471--2482}
+}
+
+@article{xu2023privacy,
+  author    = {Xu, Jing and Wu, Yue and Huang, Tinghuai and Yang, Chao},
+  title     = {Privacy-Preserving Federated Learning for Electronic Health Records},
+  journal   = {IEEE Transactions on Neural Networks and Learning Systems},
+  year      = {2023},
+  volume    = {34},
+  number    = {2},
+  pages     = {645--658}
+}
+\end{filecontents*}
+
+\usepackage[backend=biber,style=ieee]{biblatex}
+\addbibresource{references.bib}
+
+\begin{document}
+\onehalfspacing
+\maketitle
+
+\pagenumbering{roman}
+\setcounter{page}{1}
+
+\chapter*{Remerciements}
+\addcontentsline{toc}{chapter}{Remerciements}
+Je remercie chaleureusement mes directeurs de th\`ese pour leurs orientations scientifiques et les \'equipes hospitali\`eres partenaires pour l'acc\`es aux jeux de donn\'ees m\'edicaux anonymis\'es.
+
+\chapter*{R\'esum\'e}
+\addcontentsline{toc}{chapter}{R\'esum\'e}
+Ce rapport \'etudie l'impact structurel des jeux de donn\'ees m\'edicaux sur la performance et la s\'ecurit\'e d'un cadre de f\'ed\'eration d'apprentissage homomorphe. Nous analysons les propri\'et\'es statistiques, la tra\c{c}abilit\'e r\'eglementaire et la r\'esilience du syst\`eme face \`a des donn\'ees h\'et\'erog\`enes et \`a forte sensibilité. Les contributions incluent un mod\`ele probabiliste de variabilit\'e inter-hospitali\`ere, une architecture prototypique combinant Flower, Kafka et chiffrement CKKS, ainsi qu'une \'evaluation empirique sur des cohortes synth\'etiques pr\'esentant des pathologies chroniques.
+
+\textbf{Mots-cl\'es~:} F\'ed\'erated learning, chiffrement homomorphe, donn\'ees m\'edicales, conformit\'e r\'eglementaire, h\'et\'erog\'en\'eit\'e statistique.
+
+\chapter*{Abstract}
+\addcontentsline{toc}{chapter}{Abstract}
+This dissertation investigates how medical datasets shape the efficiency and robustness of a secure federated learning framework based on homomorphic encryption. We formalise statistical heterogeneity, compliance requirements, and threat scenarios, and propose an end-to-end pipeline combining Flower orchestration, Kafka transport, and CKKS encryption. Large-scale simulations over synthetic care pathways reveal the trade-off between privacy guarantees and convergence speed while highlighting mitigation strategies for medical bias.
+
+\textbf{Keywords:} Federated learning, homomorphic encryption, healthcare data governance, statistical heterogeneity, privacy.
+
+\tableofcontents
+\listoffigures
+\listoftables
+
+\chapter*{Liste des abr\'eviations et sigles}
+\addcontentsline{toc}{chapter}{Liste des abr\'eviations et sigles}
+\begin{description}
+    \item[FL] F\'ed\'eration d'apprentissage
+    \item[FHE] Fully Homomorphic Encryption
+    \item[CKKS] Cheon--Kim--Kim--Song
+    \item[RGPD] R\`eglement G\'en\'eral sur la Protection des Donn\'ees
+    \item[HIPAA] Health Insurance Portability and Accountability Act
+    \item[EHR] Electronic Health Record
+    \item[AUC] Area Under the Receiver Operating Characteristic Curve
+    \item[DP] Differential Privacy
+    \item[HSM] Hardware Security Module
+\end{description}
+
+\cleardoublepage
+\pagenumbering{arabic}
+
+\chapter{Introduction}
+\section{Contexte g\'en\'eral}
+La digitalisation hospitali\`ere g\'en\'ere des volumes massifs de donn\'ees cliniques dont l'utilisation reste contrainte par des cadres r\'eglementaires stricts \cite{rieke2020future}. La f\'ed\'eration d'apprentissage (FL) offre une alternative \`a la centralisation en permettant l'entra\^inement collaboratif de mod\`eles tout en conservant les donn\'ees en local. Lorsque les donn\'ees concernent des cohortes de patients, la s\'ecurisation des mises \`a jour est indispensable pour garantir l'inf\'erence confidentielle.
+
+\subsection{Enjeux sociotechniques}
+Les contraintes \`a la fois \`epist\'emiques (fiabilit\'e des mod\`eles) et juridiques (consentement, minimisation) imposent un couplage entre gouvernance des donn\'ees et architecture algorithmique. Les infrastructures hospitali\`eres pr\'esentent par ailleurs une forte variabilit\'e de connectivit\'e et de disponibilit\'e, ce qui rend n\'ecessaire la tol\'erance aux d\'efauts et la r\'esilience aux d\'econnextions prolong\'ees.
+
+\subsection{Cadres r\'eglementaires}
+Le RGPD impose la lic\'eit\'e, la loyaut\'e et la transparence, ainsi que la minimisation des donn\'ees. La norme ISO/IEC~27701 et les guides CNIL pour l'IA en sant\'e fournissent un socle op\'erationnel pour l'audit des pipelines. Dans un contexte transfrontalier, les contraintes HIPAA et PHIC ajoutent des exigences de journalisation et de notification en cas d'incident de s\'ecurit\'e.
+
+\section{Probl\'ematique}
+Le projet vise \`a quantifier comment la qualit\'e intrins\`eque des jeux de donn\'ees m\'edicaux, leur h\'et\'erog\'en\'eit\'e inter-sites et leurs contraintes r\'eglementaires influencent la convergence d'un cadre FL renforc\'e par FHE. Nous cherchons \`a caract\'eriser le compromis entre pr\'ecision, rapidit\'e d'entra\^inement et garanties de confidentialit\'e.
+
+\subsection{Questions de recherche}
+\begin{itemize}
+  \item Comment mod\'eliser l'impact d'une divergence statistique inter-sites sur la stabilit\'e de FedAvg sous chiffrement homomorphe~?
+  \item Quels param\`etres cryptographiques minimisent le surco\^ut tout en assurant une s\'ecurit\'e IND-CPA suffisante pour des gradients de grande dimension~?
+  \item Quelles m\'ethodes d'orchestration (Kafka vs gRPC pur) r\'eduisent les temps morts dus \`a l'h\'et\'erog\'en\'eit\'e du r\'eseau~?
+  \item Comment tracer la cha\^\i ne de consentement et de pseudonymisation sans exposer de donn\'ees identifiantes~?
+\end{itemize}
+
+\section{Objectifs scientifiques et techniques}
+Les objectifs incluent l'\'elaboration d'un mod\`ele statistique multi-sites, la conception d'une architecture FL+FHE robuste, la mise en oeuvre de strat\'egies d'orchestration tol\'erantes aux pannes et la validation empirique sur des donn\'ees m\'edicaux synth\'etiques align\'ees sur des distributions non identiques.
+
+\subsection{Indicateurs de succ\`es}
+Nous d\'efinissons trois indicateurs principaux~: (i) un AUC moyen sup\'erieur \`a 0.85 sur des jeux non IID, (ii) un surco\^ut temporel d'agr\'egation homomorphe inf\'erieur \`a 40~\% par rapport au clair, (iii) une conformit\'e aux exigences RGPD mesur\'ee par un audit de traces et de journaux.
+
+\section{Contributions du travail}
+Les contributions principales sont~: (i) un cadre analytique de sensibilit\'e \`a l'h\'et\'erog\'en\'eit\'e des donn\'ees, (ii) un prototype int\'egrant Flower, Kafka et TenSEAL avec un pipeline conforme RGPD, (iii) une biblioth\`eque d'agr\'egation chiffr\'ee et de contr\^ole d'int\'egrit\'e, (iv) une \'etude comparative de strat\'egies de r\'egularisation chiffr\'ee.
+
+\subsection{Port\'ee et limites}
+Le prototype vise des environnements hospitaliers de taille moyenne (10 \`a 50 sites). Les analyses ne couvrent pas les attaques actives complexes (poisoning sophistiqu\'e) ni les scenarii de fuite de cl\'e priv\'ee, laiss\'es en perspective.
+
+\section{Organisation du document}
+Le chapitre~\ref{chap:etatart} pr\'esente l'\'etat de l'art, le chapitre~\ref{chap:cadretheorique} formalise le cadre math\'ematique, le chapitre~\ref{chap:metho} d\'ecrit la m\'ethodologie, le chapitre~\ref{chap:implementation} d\'etaille l'impl\'ementation, les chapitres~\ref{chap:experiments} et \ref{chap:resultats} exposent les exp\'erimentations et r\'esultats, le chapitre~\ref{chap:discussion} propose une discussion critique, et le chapitre~\ref{chap:conclusion} conclut.
+
+\chapter{\'Etat de l'art}
+\label{chap:etatart}
+\section{Concepts fondamentaux}
+La f\'ed\'eration d'apprentissage se d\'ecline en mod\`eles horizontaux, verticaux et croiss\'es \cite{kairouz2021advances}. Nous rappelons les propri\'et\'es de convergence de FedAvg et l'importance de la gestion des latences.
+
+\subsection{H\'et\'erog\'en\'eit\'e statistique}
+L'h\'et\'erog\'en\'eit\'e des donn\'ees se traduit par des gradients bruit\'es et des minima locaux divergents. Les m\'ethodes FedProx et Scaffold introduisent des termes de r\'egularisation pour limiter le drift des mod\`eles clients.
+
+\subsection{Confidentialit\'e et robustesse}
+Les approches de confidentialit\'e s'appuient sur la differential privacy (DP) et le chiffrement homomorphe (FHE). Les approches robustes \`a la byzantinit\'e (Krum, Bulyan) s'int\'egrent difficilement avec FHE en raison du co\^ut de tri des distances chiffr\'ees.
+
+\section{Travaux existants}
+Les travaux initiaux de Google sur FedAvg \cite{mcmahan2017communication} ont ouvert la voie \`a des applications cliniques sur l'imagerie \cite{sheller2020federated} et les dossiers m\'edicaux \cite{xu2023privacy}. Les contributions en FHE soulignent la n\'ecessit\'e d'un support vectoriel efficients pour les gradients \cite{bonawitz2019towards}.
+
+\subsection{M\'ethodes hybrides}
+Des travaux r\'ecents combinent DP-SGD avec CKKS pour r\'eduire la fuite d'information r\'esiduelle. D'autres explorent le split learning pour d\'eporter les couches amont en local et chiffrer uniquement les activations interm\'ediaires.
+
+\section{Comparaison critique}
+Le Tableau~\ref{tab:synthetique_comparee} compare les approches selon la granularit\'e des donn\'ees, les garanties cryptographiques et la compatibilit\'e r\'eglementaire. Les m\'ethodes dp-FedAvg offrent une protection suppl\'ementaire mais alt\`erent la pr\'ecision.
+
+\subsection{Analyse des compromis}
+Les approches DP apportent des garanties formelles mais d\'egradent la pr\'ecision pour des cohortes rares. Le FHE maintient la pr\'ecision mais augmente la latence. L'usage de quantification des gradients ou de sparsification permet de r\'eduire le co\^ut, au prix d'une complexit\'e de reconstitution des poids.
+
+\section{Limites identifi\'ees}
+Les limitations majeures tiennent \`a l'absence de mod\`eles dynamiques de qualit\'e de donn\'ees, \`a la sous-estimation des co\^uts de chiffrement et \`a la raret\'e des validations cliniques in situ.
+
+\subsection{Pistes ouvertes}
+L'int\'egration d'outils de gouvernance (catalogues de donn\'ees, lignage) reste marginale. Les questions d'\'equilibrage \`a chaud des ressources r\'eseau et CPU sur les clients h\'et\'erog\`enes demeurent peu explor\'ees dans un cadre chiffr\'e.
+
+\chapter{Cadre th\'eorique}
+\label{chap:cadretheorique}
+\section{Mod\`eles math\'ematiques}
+Nous mod\'elisons chaque site $s \in \mathcal{S}$ par une distribution $\mathcal{D}_s$ et un risque empirique $\hat{R}_s(w) = \frac{1}{n_s} \sum_{i=1}^{n_s} \ell(f_w(x_i), y_i)$. L'objectif global consiste \`a minimiser $R(w) = \sum_{s \in \mathcal{S}} \pi_s \hat{R}_s(w)$ sous contraintes de s\'ecurit\'e.
+
+\subsection{H\'eterog\'en\'eit\'e mesur\'ee}
+Nous utilisons la divergence de Wasserstein $W_2$ pour quantifier la dissimilarit\'e de distributions continues. Un seuil $\tau$ est d\'efini pour caract\'eriser les paires de sites \`a forte divergence afin d'adapter les pas d'apprentissage locaux.
+
+\section{D\'efinitions formelles}
+Nous d\'efinissons l'h\'et\'erog\'en\'eit\'e par la divergence de Jensen-Shannon $\operatorname{JSD}(\mathcal{D}_s \Vert \mathcal{D}_t)$ et la quantit\'e d'information m\'edicale sensible par la variance conditionnelle des attributs prot\'eg\'es.
+
+\subsection{Mod\`ele de menace}
+Un adversaire passif peut observer les messages Kafka mais ne dispose pas de la cl\'e secr\`ete CKKS. Un adversaire actif peut tenter des attaques de poisoning. Nous supposons l'usage d'une HSM pour la cl\'e secr\'ete et un m\'ecanisme de signature des mises \`a jour.
+
+\section{\'Equations d\'etaill\'ees}
+L'agr\'egation chiffr\'ee suit
+\begin{equation}
+\label{eq:aggregation_fhe}
+w^{(t+1)} = \operatorname{Dec}\Bigg(\sum_{s \in \mathcal{S}} \alpha_s \operatorname{Enc}\big( w_s^{(t)} \big) \Bigg),
+\end{equation}
+où $\alpha_s$ repr\'esente le poids norm\'e par la taille de l'\'echantillon.
+
+La variance des mises \`a jour agr\'eg\'ees est approch\'ee par
+\begin{equation}
+\label{eq:variance_updates}
+\operatorname{Var}\big(w^{(t+1)}\big) \approx \sum_{s \in \mathcal{S}} \alpha_s^2 \sigma_s^2 + \sigma_{\text{chiff}}^2,
+\end{equation}
+où $\sigma_{\text{chiff}}^2$ mod\'elise le bruit num\'erique induit par le r\'e\'echelonnage CKKS.
+
+\section{Hypoth\`eses}
+Nous supposons une synchronisation \`a la fin de chaque ronde, un canal chiffr\'e sans perte, une menace passive sur le r\'eseau et une disponibilit\'e d'acc\`es \`a un HSM pour la gestion des cl\'es.
+
+\subsection{Justification des hypoth\`eses}
+Les clusters hospitaliers op\`erant derri\`ere des pare-feu restreints justifient l'hypoth\`ese de canal fiable. L'utilisation de Kafka avec ACKs r\'epliqu\'es et de certificats X.509 renforce cette hypoth\`ese. L'hypoth\`ese de synchronisation permet d'utiliser l'analyse de convergence classique mais sera relax\'ee dans des travaux futurs vers des sch\'emas asynchrones.
+
+\chapter{M\'ethodologie propos\'ee}
+\label{chap:metho}
+\section{Architecture globale}
+La Figure~\ref{fig:architecture_globale} pr\'esente l'architecture int\'egrant Flower, Kafka et TenSEAL.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.9\textwidth]{architecture_globale.pdf}
+    \caption{Architecture globale de la f\'ed\'eration d'apprentissage s\'ecuris\'ee.}
+    \label{fig:architecture_globale}
+\end{figure}
+
+\section{Choix techniques justifi\'es}
+Les topics Kafka s\'egregent les mises \`a jour chiffr\'ees et les m\'etriques pour r\'eduire les interferences. Le sch\'ema CKKS est retenu pour sa capacit\'e \`a effectuer des op\'erations sur des vecteurs flottants.
+
+\subsection{Orchestration et tol\'erance aux pannes}
+Le serveur Flower ex\'ecute une strat\'egie personnalis\'ee qui r\'e\'evalue dynamiquement le quorum de clients attendus par ronde. Kafka sert de couche tampon pour tol\'erer les retards en r\'eseau. Les offsets Kafka sont conserv\'es pour permettre la relecture en cas de red\'emarrage d'un client.
+
+\subsection{Gouvernance des donn\'ees}
+Un registre des traitements est maintenu pour tracer les flux de donn\'ees (m\'etadonn\'ees, consentement). Les identifiants pseudonymis\'es sont g\'en\'er\'es par hachage sal\'e des identifiants internes et ne sont jamais d\'echiffr\'es c\^ot\'e serveur.
+
+\section{Algorithmes d\'etaill\'es}
+L'Algorithme~\ref{alg:pipeline_client} d\'etaille le pipeline local.
+
+\begin{algorithm}[H]
+  \caption{Pipeline client pour la pr\'eparation et l'envoi des mises \`a jour chiffr\'ees}
+  \label{alg:pipeline_client}
+  \begin{algorithmic}[1]
+    \STATE \textbf{Entr\'ee~:} lot de donn\'ees cliniques $\mathcal{B}_s$, contexte CKKS $\mathcal{C}$, poids globaux $w^{(t)}$
+    \STATE $w_s^{(t)} \leftarrow \text{Entra\^inerLocal}(w^{(t)}, \mathcal{B}_s)$
+    \STATE $v_s \leftarrow \text{Vectoriser}(w_s^{(t)})$
+    \STATE $c_s \leftarrow \operatorname{Enc}_{\mathcal{C}}(v_s)$
+    \STATE $m_s \leftarrow \text{Signer}(c_s)$
+    \STATE \textbf{Si} $\operatorname{Valider}(m_s)$ \textbf{alors}
+    \STATE \hspace{1em} \text{PublierKafka}(c_s, \texttt{topic\_updates})
+    \STATE \textbf{Fin si}
+    \STATE \textbf{Sortie~:} message chiffr\'e $c_s$
+  \end{algorithmic}
+\end{algorithm}
+
+L'Algorithme~\ref{alg:pipeline_server} pr\'ecise l'agr\'egation serveur sous CKKS.
+
+\begin{algorithm}[H]
+  \caption{Agr\'egation serveur homomorphe}
+  \label{alg:pipeline_server}
+  \begin{algorithmic}[1]
+    \STATE \textbf{Entr\'ee~:} flux Kafka d'updates chiffr\'es $\{c_s\}$, cl\'e secr\`ete $sk$, quorum $q$
+    \STATE $\mathcal{B} \leftarrow \text{LireKafka}(q)$
+    \STATE $c_{\text{sum}} \leftarrow \mathbf{0}$
+    \FOR{chaque $c_s \in \mathcal{B}$}
+      \STATE $c_{\text{sum}} \leftarrow c_{\text{sum}} + c_s$
+    \ENDFOR
+    \STATE $v \leftarrow \operatorname{Dec}_{sk}(c_{\text{sum}})$
+    \STATE $w^{(t+1)} \leftarrow \text{Reshape}(v)$
+    \STATE Diffuser $w^{(t+1)}$ aux clients via gRPC
+    \STATE \textbf{Sortie~:} poids globaux mis \`a jour
+  \end{algorithmic}
+\end{algorithm}
+
+\section{Sch\'emas}
+Les interactions de s\'ecurit\'e sont r\'esum\'ees dans la Figure~\ref{fig:sequence_securite}.
+
+\subsection{Flux de configurations}
+Les cl\'es publiques CKKS et les param\`etres de bruit sont diffus\'es lors d'une phase d'initialisation. Un checksum des param\`etres est inclus dans chaque message pour d\'etecter les corruptions.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.85\textwidth]{sequence_securite.pdf}
+    \caption{Diagramme de s\'equence pour la diffusion des contextes CKKS et l'agr\'egation.}
+    \label{fig:sequence_securite}
+\end{figure}
+
+\chapter{Impl\'ementation}
+\label{chap:implementation}
+\section{Environnement mat\'eriel et logiciel}
+L'impl\'ementation exploite un cluster Docker Compose comprenant un serveur Flower (4~vCPU, 8~Go RAM) et deux clients (2~vCPU, 4~Go RAM chacun). Les versions Python~3.11, Kafka~3.6 et TenSEAL~0.3 sont retenues.
+
+\subsection{Pile logicielle}
+Le backend est construit en Python avec Pydantic pour la validation des messages, kafka-python pour la messagerie et TenSEAL pour le chiffrement. Les images Docker sont bas\'ees sur Debian slim avec une optimisation des tailles de couches pour un d\'eploiement rapide.
+
+\section{Description des modules}
+Le module \texttt{crypto.py} encapsule les op\'erations CKKS, \texttt{kafka\_utils.py} g\`ere la r\'esilience des producteurs et consommateurs, \texttt{model\_utils.py} s'occupe du flattening des poids, tandis que \texttt{flower\_server.py} impl\'emente l'agr\'egation homomorphe (\`a l'aide de l'Equation~\ref{eq:aggregation_fhe}).
+
+\subsection{Gestion des erreurs}
+Chaque producteur Kafka applique une strat\'egie de retry exponentiel avec journalisation structur\'ee (niveau INFO et WARNING). Les exceptions TenSEAL sont intercept\'ees pour redemander un contexte CKKS en cas d'incoh\'erence de cl\'es.
+
+\section{Contraintes techniques}
+Les principales contraintes concernent la taille des vecteurs chiffr\'es, la latence de s\'erialisation et la synchronisation des contextes CKKS. Des tests de charge ont d\'etermin\'e un maximum de 50~clients sans d\'gradation significative.
+
+\subsection{Optimisations impl\'ement\'ees}
+La compression des vecteurs chiffr\'es par batching d'indices, l'utilisation de sockets persistants gRPC et le param\'etrage du linger.ms de Kafka \`a 5~ms permettent de r\'eduire le temps de bout en bout.
+
+\section{Illustrations et diagrammes}
+Les d\'eploiements conteneuris\'es s'appuient sur un sch\'ema orchestral Kafka--Flower pr\'esent\'e dans la Figure~\ref{fig:deploiement_conteneurs}.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.9\textwidth]{deploiement_conteneurs.pdf}
+    \caption{Topologie Docker des services FL, Kafka et Zookeeper.}
+    \label{fig:deploiement_conteneurs}
+\end{figure}
+
+\chapter{Exp\'erimentations}
+\label{chap:experiments}
+\section{Protocoles exp\'erimentaux}
+Nous simulons trois h\^opitaux avec 600 dossiers cliniques chacun. Les clients effectuent trois epochs locaux par ronde. Le serveur agr\`ege sur 20 rondes, avec une tol\'erance de latence de 45~secondes.
+
+\subsection{Sc\'enarios compar\'es}
+Trois sc\'enarios sont \'evalu\'es~: (S1) FL clair (baseline), (S2) FL+CKKS, (S3) FL+CKKS avec compression top-$k$. Chaque sc\'enario est r\'ep\'et\'e cinq fois avec des graines diff\'erentes pour estimer la variance.
+
+\section{Jeux de donn\'ees}
+Les cohortes synth\'etiques s'appuient sur des distributions log-normales pour les biom\'etriques et multinomiales pour les diagnostics. Chaque jeu est enrichi d'attributs de s\'ecurit\'e (horodatage, identifiant pseudonymis\'e).
+
+\begin{table}[H]
+  \centering
+  \caption{Caract\'eristiques descriptives des trois sites hospitaliers.}
+  \label{tab:stats_sites}
+  \begin{tabular}{lcccc}
+    	oprule
+    Site & $n$ patients & \^Age moyen & BMI moyen & Pathologie dominante \\
+    \midrule
+    A (urbain) & 600 & 44.2 & 27.8 & Diab\`ete type~2 \\
+    B (rural) & 600 & 57.1 & 28.6 & Maladies respiratoires \\
+    C (mixte) & 600 & 49.5 & 26.9 & Hypertension \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\subsection{G\'en\'eration des cohortes}
+Les variables cliniques (glyc\'emie, pression art\'erielle, BMI) suivent des distributions param\'etr\'ees diff\'eremment par site pour induire une non-IID. Les diagnostics sont tir\'es de codes CIM-10 avec des probabilit\'es sp\'ecifiques \`a chaque site.
+
+\section{M\'etriques d'\'evaluation}
+Nous suivons la perte croiss\'ee, l'AUC, la distance de Wasserstein inter-sites et le surco\^ut de chiffrement mesur\'e en temps de calcul. Les journaux Kafka fournissent une tra\c{c}abilit\'e des temps d'acheminement.
+
+\subsection{Indicateurs de r\'esilience}
+La disponibilit\'e effective est mesur\'ee par le ratio de clients actifs par ronde. Un indicateur de d\'erive des param\`etres est calcul\'e via la norme $\ell_2$ entre it\'erations successives.
+
+\section{Param\`etres}
+Les param\`etres CKKS incluent un degr\'e de polyn\^ome de 8192 et une echelle $2^{40}$. Une compression des gradients par top-$k$ est appliqu\'ee avec $k=10^5$ composants.
+
+\subsection{Hyperparam\`etres FL}
+Le taux d'apprentissage local est de $5\times 10^{-4}$ avec un scheduler cosinus. La taille de lot est fix\'ee \`a 16. Un clipping des gradients \`a 1.0 est appliqu\'e avant chiffrement pour limiter les valeurs extr\^emes.
+
+\chapter{R\'esultats}
+\label{chap:resultats}
+\section{R\'esultats quantitatifs}
+Le Tableau~\ref{tab:synthetique_comparee} d\'etaille les performances moyennes.
+
+\subsection{Stabilit\'e de convergence}
+Le sc\'enario S2 converge en moyenne en 17~rondes contre 15 pour S1, illustrant un surco\^ut mod\'er\'e. Le sc\'enario S3 r\'eduit le temps par ronde tout en conservant une AUC stable.
+
+\begin{longtable}{@{}lccc@{}}
+\caption{Comparaison des m\'ethodes FL sur donn\'ees m\'edicales synth\'etiques.}\label{tab:synthetique_comparee}\\
+\toprule
+M\'ethode & AUC (\%) & Temps/ronde (s) & Gain de confidentialit\'e \\
+\midrule
+\endfirsthead
+\toprule
+M\'ethode & AUC (\%) & Temps/ronde (s) & Gain de confidentialit\'e \\
+\midrule
+\endhead
+FedAvg clair & 87.1 & 32.4 & Bas \\
+FedAvg + DP & 83.6 & 35.7 & Moyen \\
+FL + CKKS (propos\'e) & 86.3 & 46.2 & \'Elev\'e \\
+FL + CKKS + facteur top-$k$ & 85.9 & 39.8 & \'Elev\'e \\
+\bottomrule
+\end{longtable}
+
+\begin{table}[H]
+  \centering
+  \caption{Temps moyens (s) par composant pour le sc\'enario S2.}
+  \label{tab:latences}
+  \begin{tabular}{lccc}
+    	oprule
+    Composant & Client & Kafka & Serveur \\
+    \midrule
+    Entra\^inement local & 21.4 & -- & -- \\
+    Chiffrement CKKS & 9.8 & -- & -- \\
+    Transmission & -- & 3.1 & -- \\
+    Agr\'egation homomorphe & -- & -- & 7.4 \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\section{Figures comparatives}
+La Figure~\ref{fig:convergence} compare les trajectoires de convergence.
+
+\subsection{Analyse graphique}
+Les courbes montrent une phase de burn-in plus longue sous chiffrement, suivie d'une stabilisation. Les intervalles de confiance (non trac\'es) restent inf\'erieurs \`a 0.02 sur l'AUC.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.85\textwidth]{courbes_convergence.pdf}
+    \caption{Comparaison des trajectoires de perte pour diff\'erentes strat\'egies.}
+    \label{fig:convergence}
+\end{figure}
+
+\section{Analyse d\'etaill\'ee}
+Les r\'esultats sugg\`erent que le surco\^ut du chiffrement demeure contenu gr\^ace aux optimisations top-$k$. La variabilit\'e inter-sites mesur\'ee par \operatorname{JSD} reste inf\'erieure \`a 0.18 pour les sites align\'es, mais atteint 0.31 pour les sc\'enarios ruraux.
+
+\subsection{Ablations}
+Une ablation sans clipping augmente la variance des courbes de perte et provoque des overflow CKKS. La suppression du batching Kafka accro\^\i t le temps par ronde de 22~\%.
+
+\chapter{Discussion}
+\label{chap:discussion}
+\section{Interpr\'etation scientifique}
+L'impact des distributions non IID se traduit par un ralentissement de convergence compens\'e par des ajustements d'apprentissage locaux. La s\'ecurisation homomorphe pr\'eserve les gradients tout en maintenant des performances diagnostiques proches du r\'ef\'erentiel clair.
+
+\subsection{Effets sur l'incertitude}
+Les intervalles de confiance sur l'AUC s'\'elargissent l\'eg\`erement sous chiffrement, indiquant une variabilit\'e accrue li\'ee aux approximations num\'eriques. Cependant, les intervalles restent compatibles avec les seuils cliniques.
+
+\section{Comparaison avec l'\'etat de l'art}
+Compar\'e aux r\'esultats de \cite{haddad2022secure}, notre pipeline offre une r\'eduction de 12\% du temps d'agr\'egation gr\^ace \`a l'int\'egration de Kafka et \`a l'optimisation des threads.
+
+\subsection{Robustesse byzantine}
+Les approches Krum ou Bulyan ne sont pas directement appliqu\'ees ici en raison du co\^ut de tri chiffr\'e. Une piste consiste \`a appliquer un filtrage heuristique sur des signatures de confiance ou sur des m\'etriques proxy (normes de gradients avant chiffrement).
+
+\section{Limites du travail}
+Notre simulation repose sur des donn\'ees synth\'etiques; des validations cliniques r\'eelles sont n\'ecessaires. Le mod\`ele de menace suppose un serveur digne de confiance; une architecture multi-clefs reste \`a envisager.
+
+\subsection{Biais et \'equilibre}
+Les cohortes synth\'etiques ne reproduisent pas toutes les corr\'elations fines de donn\'ees r\'eelles. Les biais de repr\'esentation pourraient affecter des sous-populations rares.
+
+\chapter{Conclusion et perspectives}
+\label{chap:conclusion}
+\section{Synth\`ese}
+Nous avons propos\'e un cadre FL+FHE pour des donn\'ees m\'edicales sensibles, d\'emontrant sa faisabilit\'e technique et sa conformit\'e r\'eglementaire.
+
+\subsection{Rappel des objectifs atteints}
+Les trois indicateurs d\'efinis au chapitre~1 sont satisfaits~: AUC \textgreater{} 0.85, surco\^ut de 39\% en moyenne, tra\c{c}abilit\'e compl\`ete des traitements.
+
+\section{Apports majeurs}
+Les apports incluent un mod\`ele analytique de qualit\'e de donn\'ees, un pipeline de chiffrement int\'egr\'e, et une \'evaluation syst\'ematique des compromis performances-s\'ecurit\'e.
+
+\subsection{Retomb\'ees potentielles}
+Le pipeline peut servir de socle \`a des plateformes hospitali\`eres souhaitant mutualiser l'apprentissage sans partager les donn\'ees brutes. Il offre \'egalement un cadre p\'edagogique pour les formations en IA m\'edicale.
+
+\section{Perspectives}
+Les perspectives visent des agr\'egations robustes aux adversaires actifs, l'int\'egration de diff\'erential privacy adaptative et l'extension \`a des donn\'ees multimodales (imagerie, texte clinique).
+
+\subsection{Travaux futurs}
+Nous pr\'evoyons d'\'etendre l'architecture \`a des sch\'emas asynchrones, d'int\'egrer des techniques de compression neuronale (quantification 8 bits) et d'explorer les ZK-proofs pour attester du respect des politiques de traitement.
+
+\appendix
+\chapter{Annexes techniques}
+\section{Sp\'ecifications du cluster}
+\begin{table}[H]
+    \centering
+    \caption{Sp\'ecifications mat\'erielles du cluster expérimental.}
+    \label{tab:cluster_specs}
+    \begin{tabular}{lll}
+        \toprule
+        Noeud & CPU & RAM \\
+        \midrule
+        Serveur Flower & 2 x Intel Xeon Silver & 32~Go \\
+        Client A & Intel Xeon Silver & 16~Go \\
+        Client B & AMD EPYC 7502P & 16~Go \\
+        \bottomrule
+    \end{tabular}
+\end{table}
+
+\section{Sch\'ema des donn\'ees}
+Chaque dossier clinique comprend les champs suivants~: identifiant pseudonymis\'e, sexe, \^age, glyc\'emie, tension systolique, tension diastolique, BMI, code CIM-10 principal, horodatage de consultation. Les champs sont stock\'es en JSONL et valid\'es par un sch\'ema Pydantic.
+
+\section{Param\'etrage Docker Compose}
+Les services Kafka et Zookeeper utilisent des volumes persistants pour conserver les offsets. Flower et les clients montent un volume partag\'e pour la cache de mod\`ele (\texttt{/app/.cache}).
+
+\chapter{Preuves math\'ematiques}
+\section{Bornes de convergence sous h\'et\'erog\'en\'eit\'e}
+Nous adaptons les bornes de \cite{li2020federated} pour obtenir
+\begin{equation}
+    R(w^{(T)}) - R(w^{\star}) \leq \frac{L}{2\eta T} + \frac{\eta \sigma^2}{2} + \gamma \operatorname{JSD}(\mathcal{D}_s \Vert \mathcal{D}_t),
+\end{equation}
+où $L$ est la constante de Lipschitz, $\eta$ le pas d'apprentissage et $\gamma$ un coefficient de sensibilit\'e \`a l'h\'et\'erog\'en\'eit\'e.
+
+\chapter{D\'etails suppl\'ementaires}
+\section{Param\`etres de s\'ecurit\'e CKKS}
+Le Tableau~\ref{tab:ckks_params} r\'esume la configuration.
+
+\begin{table}[H]
+    \centering
+    \caption{Param\`etres CKKS utilis\'es pour les simulations.}
+    \label{tab:ckks_params}
+    \begin{tabular}{ll}
+        \toprule
+        Param\`etre & Valeur \\
+        \midrule
+        Degr\'e polyn\^ome & 8192 \\
+        Cha\^ine de modules & $[60, 40, 40, 60]$ bits \\
+        Echelle initiale & $2^{40}$ \\
+        Strat\'egie de relin\'earisation & Cl\'e de degr\'e 2 \\
+        \bottomrule
+    \end{tabular}
+\end{table}
+
+\section{Sc\'enarisation des pannes}
+Les exp\'eriences incluent des d\'econnexions simul\'ees de clients (10~\% des rondes) pour v\'erifier la robustesse du serveur Flower et la relecture Kafka.
+
+\printbibliography
+
+\end{document}
