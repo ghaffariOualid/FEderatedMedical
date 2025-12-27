@@ -103,6 +103,7 @@ htmlcov/
 *.pt
 *.pth
 *.onnx
+*.tex
 models/
 checkpoints/
 .cache/

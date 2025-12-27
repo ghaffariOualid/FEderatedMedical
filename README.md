@@ -1,5 +1,10 @@
 # Federated Learning with Homomorphic Encryption (FHE)
 
+![Architecture](https://img.shields.io/badge/Architecture-Hybrid%20FL%20%2B%20Kafka-6c757d?style=flat-square)
+![Streaming First](https://img.shields.io/badge/Streaming%20First-Kafka%20Topics-0b74c4?style=flat-square)
+![Status](https://img.shields.io/badge/Status-Production%20Ready-8dc63f?style=flat-square)
+![License](https://img.shields.io/badge/License-MIT-007ec6?style=flat-square)
+
 ## 🎯 Problématique du Projet
 
 

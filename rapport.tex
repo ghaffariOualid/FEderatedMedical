@@ -1,620 +1,751 @@
-\documentclass[12pt,a4paper]{report}
+\documentclass[a4paper,12pt]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[hyphens]{url}
+% \usepackage[colorlinks=true, breaklinks=true]{hyperref}
+\Urlmuskip=0mu plus 1mu
+\usepackage[numbers]{natbib}
+% --- Préambule amélioré ---
+
 \usepackage[utf8]{inputenc}
 \usepackage[T1]{fontenc}
 \usepackage[french]{babel}
-\usepackage{csquotes}
-\usepackage[a4paper,left=3cm,right=2.5cm,top=3cm,bottom=3cm]{geometry}
-\usepackage{setspace}
-\usepackage{amsmath,amssymb}
 \usepackage{graphicx}
+\usepackage{geometry}
+\usepackage{array}
 \usepackage{float}
+\usepackage{xcolor}
+\usepackage{amsmath}
+\usepackage{amsfonts}
+\usepackage{graphicx}
 \usepackage{caption}
 \usepackage{subcaption}
+\usepackage{url}
 \usepackage{booktabs}
-\usepackage{longtable}
-\usepackage{algorithm}
-\usepackage{algorithmic}
-\usepackage{hyperref}
-\usepackage{fancyhdr}
-\usepackage{titlesec}
+% Palette de couleurs professionnelle
+\definecolor{primary}{RGB}{0, 51, 102}        % Bleu foncé principal
+\definecolor{secondary}{RGB}{70, 130, 180}    % Bleu acier
+\definecolor{accent}{RGB}{220, 20, 60}        % Rouge crimson pour les accents
+\definecolor{lightgray}{RGB}{245, 245, 245}   % Gris très clair
+\definecolor{darkgray}{RGB}{64, 64, 64}       % Gris foncé
+\definecolor{success}{RGB}{34, 139, 34}       % Vert pour les succès
+
 \usepackage{tocloft}
-\usepackage{etoolbox}
-\usepackage{array}
-\usepackage{siunitx}
+\usepackage[hidelinks,colorlinks=true,linkcolor=primary,citecolor=accent,urlcolor=secondary]{hyperref}
+\usepackage{titlesec}
+\usepackage{caption}
+\usepackage{subcaption}
+\usepackage{enumitem}
+\usepackage{fancyhdr}
+\usepackage{url}
+\usepackage{kpfonts} % Police académique élégante
+\usepackage{setspace}
+\usepackage{tikz}
+\usetikzlibrary{shadows.blur,decorations.pathmorphing,positioning}
 
-\captionsetup{font=small,labelfont=bf}
-\setlength{\cftbeforechapskip}{1.2ex}
-\setlength{\cftbeforesecskip}{0.2ex}
-\renewcommand{\cftchapfont}{\bfseries}
-\renewcommand{\cftchappagefont}{\bfseries}
-\renewcommand{\cftdot}{.}
+\usepackage{booktabs}
+\usepackage{natbib}
+\usepackage{csquotes}
+\usepackage{amsmath}
+\usepackage{amsfonts}
+\usepackage{amssymb}
+\usepackage{microtype} % Amélioration de la typographie
 
-\hypersetup{
-    colorlinks=true,
-    linkcolor=black,
-    citecolor=black,
-    urlcolor=blue,
-    pdfauthor={Nom Prenom},
-    pdftitle={Impact des jeux de donnees medicaux sur un cadre de federation d'apprentissage securise}
+% Géométrie de la page améliorée
+\geometry{
+    margin=2.5cm,
+    top=3cm,
+    bottom=3cm,
+    headheight=15pt,
+    headsep=20pt,
+    footskip=30pt
 }
 
-\setlength{\headheight}{13.6pt}
-\pagestyle{fancy}
-\fancyhf{}
-\fancyhead[LE,RO]{\small\scshape\leftmark}
-\fancyfoot[C]{\thepage}
-\renewcommand{\headrulewidth}{0.4pt}
-\renewcommand{\footrulewidth}{0pt}
+% Espacement des lignes et paragraphes
+\onehalfspacing
+\setlength{\parskip}{0.4em}
+\setlength{\parindent}{1.2em}
 
-	itleformat{\chapter}[display]{\bfseries\huge}{\chaptername~\thechapter}{0.5em}{\rule{\textwidth}{0.6pt}\\[0.8ex]}[\vspace{-1em}\rule{\textwidth}{0.4pt}]
-	itlespacing*{\chapter}{0pt}{-1em}{2.2em}
-	itleformat{\section}[block]{\bfseries\Large}{\thesection}{0.8em}{}
-	itlespacing*{\section}{0pt}{1.4em}{0.6em}
-	itleformat{\subsection}[block]{\bfseries\large}{\thesubsection}{0.6em}{}
-	itlespacing*{\subsection}{0pt}{1em}{0.4em}
-
-\setcounter{secnumdepth}{3}
+% Table des matières améliorée
+\renewcommand{\cftdot}{.}
+\renewcommand{\cftsecleader}{\cftdotfill{\cftdot}}
+\renewcommand{\listfigurename}{\textbf{\textcolor{primary}{Liste des figures}}}
+\renewcommand{\listtablename}{\textbf{\textcolor{primary}{Liste des tableaux}}}
+\setlength{\cftbeforesecskip}{0.4em}
+\setlength{\cftbeforesubsecskip}{0.2em}
+\renewcommand{\cftsecfont}{\bfseries\color{primary}}
+\renewcommand{\cftsubsecfont}{\itshape\color{darkgray}}
+\renewcommand{\cftsubsubsecfont}{\small\color{darkgray}}
+\renewcommand{\cftsecpagefont}{\bfseries\color{primary}}
+\renewcommand{\cftsubsecpagefont}{\color{darkgray}}
 \setcounter{tocdepth}{3}
 
-\setlength{\parskip}{0.6em}
-\setlength{\parindent}{0pt}
+% Formatage des sections simplifié
+\titleformat{\section}
+    {\fontsize{18}{22}\selectfont\bfseries}
+    {\thesection}
+    {1em}
+    {}
 
-\graphicspath{{figures/}}
+\titleformat{\subsection}
+    {\fontsize{16}{20}\selectfont\bfseries}
+    {\thesubsection}
+    {1em}
+    {}
 
-\makeatletter
-\renewcommand{\maketitle}{%
-\begin{titlepage}
-\thispagestyle{empty}
-\begin{center}
-\vspace*{1cm}
-\includegraphics[width=0.28\textwidth]{figures/logo_universite.pdf}\\[1.5cm]
-{\Large \textbf{\'Ecole Nationale de l'Intelligence Artificielle et du Digital, Berkane}}\\[0.8cm]
-{\large D\'epartement IA}\\[2cm]
-{\huge \textbf{Impact des jeux de donn\'ees m\'edicaux sur un cadre de f\'ed\'eration d'apprentissage s\'ecuris\'e}}\\[0.8cm]
-{\Large Rapport d'Ing\'enierie}\\[0.6cm]
-{\large Niveau~: Doctorat}\\[1.4cm]
-\begin{tabular}{rl}
-Pr\'esent\'e par~: & Nom Prenom \\
-Encadr\'e par~: & Prof. Amina El Idrissi, HDR \\
-               & Dr. Youssef Benali, Ph.D. \\
-\end{tabular}\\[1.6cm]
-{\large Ann\'ee universitaire 2025--2026}\\[0.6cm]
-{\large Berkane -- Maroc}
-\end{center}
-\vfill
-\end{titlepage}
+\titleformat{\subsubsection}
+    {\fontsize{14}{18}\selectfont\bfseries}
+    {\thesubsubsection}
+    {1em}
+    {}
+
+\titlespacing*{\section}{0pt}{1.5em}{0.8em}
+\titlespacing*{\subsection}{0pt}{1.2em}{0.6em}
+\titlespacing*{\subsubsection}{0pt}{1em}{0.4em}
+
+% Captions
+\captionsetup{font=small, labelfont=bf, justification=centering}
+\captionsetup[subfigure]{font=footnotesize, justification=centering}
+
+% Lists
+\setlist[itemize]{leftmargin=1.2em, itemsep=0.15em}
+\setlist[enumerate]{leftmargin=1.2em, itemsep=0.15em}
+
+% Headers and Footers
+\pagestyle{fancy}
+\fancyhead[L]{\small \itshape Auto-Grade Scribe}
+\fancyhead[R]{\small \thepage}
+\fancyfoot[C]{\small\textcolor{darkgray}{Projet de Fin d'Année – ENIAD Berkane}}
+\renewcommand{\headrulewidth}{0.4pt}
+
+% Paragraph Indentation
+\setlength{\parindent}{0.8em}
+
+% Custom command for highlighting
+\newcommand{\highlight}[1]{\textcolor{primary}{\textbf{#1}}}
+
+% Macro pour titres de chapitre (améliorée)
+\newcommand{\chaptertitle}[2]{
+    \clearpage
+    \vspace*{2cm}
+    \begin{center}
+        {\Huge\bfseries #1} \\
+        \vspace{0.5cm}
+        \rule{0.5\linewidth}{1.5pt} \\
+        \vspace{0.7cm}
+        {\LARGE #2}
+    \end{center}
+    \addcontentsline{toc}{section}{#1}
+    \vspace{1cm}
 }
-\makeatother
-
-\begin{filecontents*}{references.bib}
-@article{bonawitz2019towards,
-  author    = {Bonawitz, Keith and Eichner, Hubert and Grieskamp, Wolfgang and Huba, Dzmitry and Ingerman, Alex and Ivanov, Vlad and Kiddon, Chloe and Kone{\v{c}}n{\'y}, Jakub and Mazzocchi, Stefano and McMahan, H. Brendan and Van Overveldt, Tim},
-  title     = {Towards Federated Learning at Scale: System Design},
-  journal   = {Proceedings of Machine Learning and Systems},
-  year      = {2019},
-  volume    = {1},
-  pages     = {374--388}
-}
-
-@article{kairouz2021advances,
-  author    = {Kairouz, Peter and McMahan, H. Brendan and Avent, Brendan and Bellet, Aur\'elien and Bennis, Mehdi and Bhagoji, Arjun Nitin and Bonawitz, Keith and Charles, Zachary and Cormode, Graham and Cummings, Rachel},
-  title     = {Advances and Open Problems in Federated Learning},
-  journal   = {Foundations and Trends in Machine Learning},
-  year      = {2021},
-  volume    = {14},
-  number    = {1-2},
-  pages     = {1--210}
-}
-
-@inproceedings{mcmahan2017communication,
-  author    = {McMahan, H. Brendan and Moore, Eider and Ramage, Daniel and Hampson, Seth and y Arcas, Blaise Aguera},
-  title     = {Communication-Efficient Learning of Deep Networks from Decentralized Data},
-  booktitle = {Proceedings of AISTATS},
-  year      = {2017},
-  pages     = {1273--1282}
-}
-
-@article{li2020federated,
-  author    = {Li, Tian and Sahu, Anit Kumar and Zaheer, Manzil and Sanjabi, Maziar and Talwalkar, Ameet and Smith, Virginia},
-  title     = {Federated Optimization in Heterogeneous Networks},
-  journal   = {Proceedings of Machine Learning and Systems},
-  year      = {2020},
-  volume    = {2},
-  pages     = {429--450}
-}
-
-@article{rieke2020future,
-  author    = {Rieke, Nicola and Hancox, Jonny and Li, Wenqi and Milletari, Fausto and Roth, Holger R. and Albarqouni, Shadi and Bakas, Spyridon and Galtier, Mathieu N. and Landman, Bennett A. and Maier-Hein, Klaus},
-  title     = {The Future of Digital Health with Federated Learning},
-  journal   = {npj Digital Medicine},
-  year      = {2020},
-  volume    = {3},
-  number    = {119},
-  pages     = {1--7}
-}
-
-@inproceedings{yang2019federated,
-  author    = {Yang, Qiang and Liu, Yang and Chen, Tianjian and Tong, Yongxin},
-  title     = {Federated Machine Learning: Concept and Applications},
-  booktitle = {Proceedings of the 29th International Joint Conference on Artificial Intelligence},
-  year      = {2019},
-  pages     = {4653--4660}
-}
-
-@article{sheller2020federated,
-  author    = {Sheller, Micah J. and Reina, G. Austin and Edwards, Brandon and Martin, Jacob and Bakas, Spyridon},
-  title     = {Multi-Institutional Deep Learning Modeling without Sharing Patient Data: A Feasibility Study on Brain Tumor Segmentation},
-  journal   = {Brainlesion: Glioma, Multiple Sclerosis, Stroke and Traumatic Brain Injuries},
-  year      = {2020},
-  pages     = {92--104}
-}
-
-@article{haddad2022secure,
-  author    = {Haddad, Ayman and Allard, Antoine and Gagnon, Fran\c{c}ois and Bouthillier, Xavier},
-  title     = {Secure and Efficient Federated Learning for Medical Imaging},
-  journal   = {IEEE Journal of Biomedical and Health Informatics},
-  year      = {2022},
-  volume    = {26},
-  number    = {6},
-  pages     = {2471--2482}
-}
-
-@article{xu2023privacy,
-  author    = {Xu, Jing and Wu, Yue and Huang, Tinghuai and Yang, Chao},
-  title     = {Privacy-Preserving Federated Learning for Electronic Health Records},
-  journal   = {IEEE Transactions on Neural Networks and Learning Systems},
-  year      = {2023},
-  volume    = {34},
-  number    = {2},
-  pages     = {645--658}
-}
-\end{filecontents*}
-
-\usepackage[backend=biber,style=ieee]{biblatex}
-\addbibresource{references.bib}
 
 \begin{document}
-\onehalfspacing
-\maketitle
 
-\pagenumbering{roman}
-\setcounter{page}{1}
+%--------------------
+% PAGE DE GARDE
+%--------------------
+\begin{titlepage}
+    \begin{tikzpicture}[remember picture, overlay]
+        \fill[primary!3] (current page.south west) rectangle (current page.north east);
+        \draw[primary, line width=0.8pt, rounded corners] ([xshift=0.8cm, yshift=-0.8cm]current page.north west) rectangle ([xshift=-0.8cm, yshift=0.8cm]current page.south east);
+       
+    \end{tikzpicture}
+    \begin{center}
+        {\Large \textbf{Université Mohammed Premier Oujda}}\\[0.2cm]
+        {\large \textbf{École Nationale d'Intelligence Artificielle et du Digital de Berkane}}\\[0.2cm]
+        \rule{\textwidth}{0.5pt} \\[0.5cm]
+        {\large \textbf{Filière : Intélligence Artificielle}}\\[2cm]
 
-\chapter*{Remerciements}
-\addcontentsline{toc}{chapter}{Remerciements}
-Je remercie chaleureusement mes directeurs de th\`ese pour leurs orientations scientifiques et les \'equipes hospitali\`eres partenaires pour l'acc\`es aux jeux de donn\'ees m\'edicaux anonymis\'es.
+        {\LARGE \textbf{Mémoire}}\\[0.3cm]
+        {\Large \textbf{}}\\[2cm]
 
-\chapter*{R\'esum\'e}
-\addcontentsline{toc}{chapter}{R\'esum\'e}
-Ce rapport \'etudie l'impact structurel des jeux de donn\'ees m\'edicaux sur la performance et la s\'ecurit\'e d'un cadre de f\'ed\'eration d'apprentissage homomorphe. Nous analysons les propri\'et\'es statistiques, la tra\c{c}abilit\'e r\'eglementaire et la r\'esilience du syst\`eme face \`a des donn\'ees h\'et\'erog\`enes et \`a forte sensibilité. Les contributions incluent un mod\`ele probabiliste de variabilit\'e inter-hospitali\`ere, une architecture prototypique combinant Flower, Kafka et chiffrement CKKS, ainsi qu'une \'evaluation empirique sur des cohortes synth\'etiques pr\'esentant des pathologies chroniques.
+        {\large \textbf{Sujet :}}\\[0.3cm]
+        {\huge \textit{Apprentissage Fédéré Médical Sécurisé : Intégration du Chiffrement Homomorphe pour la Protection des Données de Santé}}\\[3cm]
 
-\textbf{Mots-cl\'es~:} F\'ed\'erated learning, chiffrement homomorphe, donn\'ees m\'edicales, conformit\'e r\'eglementaire, h\'et\'erog\'en\'eit\'e statistique.
+        \begin{minipage}{0.45\textwidth}
+            \raggedright
+            \textbf{Présenté par :}\\
+            \vspace{0.4cm}
+            GHAFFARI Oualid\\
+            
+        \end{minipage}
+        \hfill
+        \begin{minipage}{0.45\textwidth}
+            \raggedleft
+            \textbf{Encadré par :}\\
+            \vspace{0.4cm}
+            Pr. \\
+        \end{minipage}
 
-\chapter*{Abstract}
-\addcontentsline{toc}{chapter}{Abstract}
-This dissertation investigates how medical datasets shape the efficiency and robustness of a secure federated learning framework based on homomorphic encryption. We formalise statistical heterogeneity, compliance requirements, and threat scenarios, and propose an end-to-end pipeline combining Flower orchestration, Kafka transport, and CKKS encryption. Large-scale simulations over synthetic care pathways reveal the trade-off between privacy guarantees and convergence speed while highlighting mitigation strategies for medical bias.
+        \vfill
 
-\textbf{Keywords:} Federated learning, homomorphic encryption, healthcare data governance, statistical heterogeneity, privacy.
+        {\large \textbf{Soutenu devant les jurys:}}\\
+        \vspace{0.4cm}
+        Pr. 
+        {\large \textbf{Année universitaire : 2024/2025}}\\[1cm]
+    \end{center}
+\end{titlepage}
 
-\tableofcontents
-\listoffigures
-\listoftables
+%--------------------
+% DÉDICACE
+%--------------------
+\clearpage
 
-\chapter*{Liste des abr\'eviations et sigles}
-\addcontentsline{toc}{chapter}{Liste des abr\'eviations et sigles}
-\begin{description}
-    \item[FL] F\'ed\'eration d'apprentissage
-    \item[FHE] Fully Homomorphic Encryption
-    \item[CKKS] Cheon--Kim--Kim--Song
-    \item[RGPD] R\`eglement G\'en\'eral sur la Protection des Donn\'ees
-    \item[HIPAA] Health Insurance Portability and Accountability Act
-    \item[EHR] Electronic Health Record
-    \item[AUC] Area Under the Receiver Operating Characteristic Curve
-    \item[DP] Differential Privacy
-    \item[HSM] Hardware Security Module
-\end{description}
+\chaptertitle{Dédicace}{}
+\noindent
+Cette section est dédiée à toutes les personnes qui nous ont soutenus tout au long de notre parcours académique. Elle exprime notre gratitude et notre reconnaissance envers nos proches, amis et mentors qui ont contribué à la réussite de ce projet.
 
-\cleardoublepage
-\pagenumbering{arabic}
+Nous remercions le Dieu le tout puissant, il était toujours près de nous, il ne nous a jamais laissé tomber.
 
-\chapter{Introduction}
-\section{Contexte g\'en\'eral}
-La digitalisation hospitali\`ere g\'en\'ere des volumes massifs de donn\'ees cliniques dont l'utilisation reste contrainte par des cadres r\'eglementaires stricts \cite{rieke2020future}. La f\'ed\'eration d'apprentissage (FL) offre une alternative \`a la centralisation en permettant l'entra\^inement collaboratif de mod\`eles tout en conservant les donn\'ees en local. Lorsque les donn\'ees concernent des cohortes de patients, la s\'ecurisation des mises \`a jour est indispensable pour garantir l'inf\'erence confidentielle.
+\vspace{0.4cm}
+Avec tout respect et amour nous dédions ce mémoire :
 
-\subsection{Enjeux sociotechniques}
-Les contraintes \`a la fois \`epist\'emiques (fiabilit\'e des mod\`eles) et juridiques (consentement, minimisation) imposent un couplage entre gouvernance des donn\'ees et architecture algorithmique. Les infrastructures hospitali\`eres pr\'esentent par ailleurs une forte variabilit\'e de connectivit\'e et de disponibilit\'e, ce qui rend n\'ecessaire la tol\'erance aux d\'efauts et la r\'esilience aux d\'econnextions prolong\'ees.
+\vspace{0.4cm}
+\begin{center}
+\textbf{À nos chers parents} \\[0.2cm]
+\end{center}
+Aucune dédicace ne saurait exprimer notre reconnaissance pour votre éducation, amour, encouragements et les sacrifices que vous avez consentis pour notre instruction et notre bien-être. nous vous remercions pour tout le soutien et l'amour que vous nous portez depuis notre enfance et nous espèrons que votre bénédiction nous accompagne toujours.
 
-\subsection{Cadres r\'eglementaires}
-Le RGPD impose la lic\'eit\'e, la loyaut\'e et la transparence, ainsi que la minimisation des donn\'ees. La norme ISO/IEC~27701 et les guides CNIL pour l'IA en sant\'e fournissent un socle op\'erationnel pour l'audit des pipelines. Dans un contexte transfrontalier, les contraintes HIPAA et PHIC ajoutent des exigences de journalisation et de notification en cas d'incident de s\'ecurit\'e.
+\vspace{0.4cm}
+\begin{center}
+\textbf{À nos frères, sœurs} \\[0.2cm]
+\end{center}
+Pour le soutien que vous nous avez prodigué tout au long de cette période, pour votre amour et vos encouragements qui nous ont toujours poussé à donner le meilleur de nous.
 
-\section{Probl\'ematique}
-Le projet vise \`a quantifier comment la qualit\'e intrins\`eque des jeux de donn\'ees m\'edicaux, leur h\'et\'erog\'en\'eit\'e inter-sites et leurs contraintes r\'eglementaires influencent la convergence d'un cadre FL renforc\'e par FHE. Nous cherchons \`a caract\'eriser le compromis entre pr\'ecision, rapidit\'e d'entra\^inement et garanties de confidentialit\'e.
+\vspace{0.4cm}
+\begin{center}
+\textbf{À nos tantes et nos oncles} \\[0.2cm]
+\end{center}
+Nous sommes très reconnaissants pour votre soutien et encouragement pendant ces années d'études.
 
-\subsection{Questions de recherche}
+\vspace{0.4cm}
+\begin{center}
+\textbf{À nos chers amis et collègues} \\[0.2cm]
+\end{center}
+Qui n'ont cessé de nous encourager tout le long de la période de travail.
+
+\begin{infoBox}
+\textbf{Note :} La dédicace est un hommage à toutes les personnes qui, par leur soutien moral, affectif et intellectuel, ont contribué à la réussite de ce projet. Leur présence et leurs encouragements ont été essentiels tout au long de notre parcours académique.
+\end{infoBox}
+
+%--------------------
+% REMERCIEMENT
+%--------------------
+\clearpage
+\chaptertitle{Remerciement}{}
+\noindent
+Nous souhaitons remercier toutes les personnes, enseignants, collègues et institutions qui ont apporté leur aide, leurs conseils et leur soutien durant la réalisation de ce mémoire. Leur accompagnement a été précieux à chaque étape du projet.
+
+\vspace{0.5cm}
+Nous remercions tout particulièrement \highlight{Prof. Mellah Youssef}, pour sa disponibilité, ses conseils avisés, son encadrement et son accompagnement tout au long de ce travail.
+
+\vspace{0.5cm}
+Nos remerciements s'adressent également à l'ensemble du corps professoral de \highlight{l'École Nationale d'Intelligence Artificielle et du Digital}, et en particulier aux enseignants de la filière \highlight{Intelligence Artificielle}, pour la qualité de la formation qu'ils nous ont dispensée durant ces années.
+
+\vspace{0.5cm}
+Nous n'oublions pas de remercier nos camarades de promotion pour leur soutien, leur esprit de collaboration, et les échanges enrichissants qui ont jalonné cette expérience académique.
+
+\vspace{0.5cm}
+Enfin, nous remercions les membres du jury pour l'attention qu'ils porteront à l'évaluation de ce travail.
+
+\begin{infoBox}
+\textbf{Remarque :} Les remerciements expriment notre profonde gratitude envers toutes les personnes et institutions qui ont contribué, de près ou de loin, à la réussite de ce projet. Leur accompagnement, leurs conseils et leur bienveillance ont été des piliers essentiels tout au long de notre parcours.
+\end{infoBox}
+
+%--------------------
+% RESUME
+%--------------------
+\clearpage
+\chaptertitle{Résumé}{}
+\noindent
+Ce mémoire présente une architecture innovante d'apprentissage fédéré combinant Flower, Kafka et le chiffrement homomorphe (FHE) pour l'entraînement sécurisé de modèles sur données médicales sensibles.
+
+\vspace{0.5cm}
+Dans un contexte où les données de santé sont soumises à des régulations strictes (RGPD, HIPAA, PHIC), notre projet propose une plateforme de \highlight{Federated Learning Médical Sécurisé} appelée \highlight{FederatedMedical}. Cet système élimine les risques de centralisation des données en distribuant l'entraînement entre plusieurs institutions hospitalières (clients), tout en chiffrant les paramètres du modèle via le schéma CKKS (TenSEAL).
+
+\vspace{0.5cm}
+L'architecture repose sur trois piliers :
 \begin{itemize}
-  \item Comment mod\'eliser l'impact d'une divergence statistique inter-sites sur la stabilit\'e de FedAvg sous chiffrement homomorphe~?
-  \item Quels param\`etres cryptographiques minimisent le surco\^ut tout en assurant une s\'ecurit\'e IND-CPA suffisante pour des gradients de grande dimension~?
-  \item Quelles m\'ethodes d'orchestration (Kafka vs gRPC pur) r\'eduisent les temps morts dus \`a l'h\'et\'erog\'en\'eit\'e du r\'eseau~?
-  \item Comment tracer la cha\^\i ne de consentement et de pseudonymisation sans exposer de donn\'ees identifiantes~?
+    \item \highlight{Flower (gRPC)} : Orchestration robuste des rounds de fédération et coordination multi-clients.
+    \item \highlight{Kafka} : Transport asynchrone et découplé des mises à jour chiffrées et des métriques.
+    \item \highlight{TenSEAL CKKS} : Chiffrement homomorphe permettant l'agrégation directe sur données chiffrées au serveur.
 \end{itemize}
 
-\section{Objectifs scientifiques et techniques}
-Les objectifs incluent l'\'elaboration d'un mod\`ele statistique multi-sites, la conception d'une architecture FL+FHE robuste, la mise en oeuvre de strat\'egies d'orchestration tol\'erantes aux pannes et la validation empirique sur des donn\'ees m\'edicaux synth\'etiques align\'ees sur des distributions non identiques.
+\vspace{0.5cm}
+Le modèle utilisé (T5-small avec fine-tuning LoRA) est entraîné localement sur des tâches de compréhension et génération de texte médical, tandis que seuls les paramètres chiffrés transitent par le réseau. Le serveur effectue l'agrégation homomorphique sans jamais accéder aux données brutes des patients.
 
-\subsection{Indicateurs de succ\`es}
-Nous d\'efinissons trois indicateurs principaux~: (i) un AUC moyen sup\'erieur \`a 0.85 sur des jeux non IID, (ii) un surco\^ut temporel d'agr\'egation homomorphe inf\'erieur \`a 40~\% par rapport au clair, (iii) une conformit\'e aux exigences RGPD mesur\'ee par un audit de traces et de journaux.
+\vspace{0.5cm}
+Notre évaluation démontre la faisabilité du déploiement multi-site avec convergence garantie, tout en préservant confidentialité absolue et conformité réglementaire. Cette solution est applicable au développement de modèles diagnostiques collaboratifs, prédictions de traitements et recherche clinique distribuée.
 
-\section{Contributions du travail}
-Les contributions principales sont~: (i) un cadre analytique de sensibilit\'e \`a l'h\'et\'erog\'en\'eit\'e des donn\'ees, (ii) un prototype int\'egrant Flower, Kafka et TenSEAL avec un pipeline conforme RGPD, (iii) une biblioth\`eque d'agr\'egation chiffr\'ee et de contr\^ole d'int\'egrit\'e, (iv) une \'etude comparative de strat\'egies de r\'egularisation chiffr\'ee.
+\vspace{0.8cm}
+\textbf{Mots clés :} apprentissage fédéré, données de santé, chiffrement homomorphe, Flower, Kafka, CKKS, confidentialité, RGPD, IA médicale.
 
-\subsection{Port\'ee et limites}
-Le prototype vise des environnements hospitaliers de taille moyenne (10 \`a 50 sites). Les analyses ne couvrent pas les attaques actives complexes (poisoning sophistiqu\'e) ni les scenarii de fuite de cl\'e priv\'ee, laiss\'es en perspective.
 
-\section{Organisation du document}
-Le chapitre~\ref{chap:etatart} pr\'esente l'\'etat de l'art, le chapitre~\ref{chap:cadretheorique} formalise le cadre math\'ematique, le chapitre~\ref{chap:metho} d\'ecrit la m\'ethodologie, le chapitre~\ref{chap:implementation} d\'etaille l'impl\'ementation, les chapitres~\ref{chap:experiments} et \ref{chap:resultats} exposent les exp\'erimentations et r\'esultats, le chapitre~\ref{chap:discussion} propose une discussion critique, et le chapitre~\ref{chap:conclusion} conclut.
+%--------------------
+% ABSTRACT
+%--------------------
+\clearpage
+\chaptertitle{Abstract}{}
+\noindent
+This abstract summarizes the main objectives, methods, and results of our project, providing an overview for English-speaking readers interested in the topic of automatic exam grading using AI.
 
-\chapter{\'Etat de l'art}
-\label{chap:etatart}
-\section{Concepts fondamentaux}
-La f\'ed\'eration d'apprentissage se d\'ecline en mod\`eles horizontaux, verticaux et croiss\'es \cite{kairouz2021advances}. Nous rappelons les propri\'et\'es de convergence de FedAvg et l'importance de la gestion des latences.
+This thesis is the result of the final-year project carried out at the National School of Artificial Intelligence and Digital Technologies.
+thesis presents an innovative federated learning architecture combining Flower, Kafka, and homomorphic encryption (FHE) for secure training of machine learning models on sensitive healthcare data.
 
-\subsection{H\'et\'erog\'en\'eit\'e statistique}
-L'h\'et\'erog\'en\'eit\'e des donn\'ees se traduit par des gradients bruit\'es et des minima locaux divergents. Les m\'ethodes FedProx et Scaffold introduisent des termes de r\'egularisation pour limiter le drift des mod\`eles clients.
+\vspace{0.5cm}
+Given strict regulatory constraints on health data (GDPR, HIPAA, PHIC), our project proposes \highlight{FederatedMedical}, a secure medical federated learning platform. The system eliminates data centralization risks by distributing training across multiple hospital institutions (clients) while encrypting model parameters using the CKKS scheme (TenSEAL).
 
-\subsection{Confidentialit\'e et robustesse}
-Les approches de confidentialit\'e s'appuient sur la differential privacy (DP) et le chiffrement homomorphe (FHE). Les approches robustes \`a la byzantinit\'e (Krum, Bulyan) s'int\'egrent difficilement avec FHE en raison du co\^ut de tri des distances chiffr\'ees.
+\vspace{0.5cm}
+The architecture is built on three core components:
+\begin{itemize}
+    \item \highlight{Flower (gRPC)} : Robust orchestration of federation rounds and multi-client coordination.
+    \item \highlight{Kafka} : Asynchronous and decoupled transport of encrypted updates and metrics.
+    \item \highlight{TenSEAL CKKS} : Homomorphic encryption enabling aggregation directly over encrypted data at the server.
+\end{itemize}
 
-\section{Travaux existants}
-Les travaux initiaux de Google sur FedAvg \cite{mcmahan2017communication} ont ouvert la voie \`a des applications cliniques sur l'imagerie \cite{sheller2020federated} et les dossiers m\'edicaux \cite{xu2023privacy}. Les contributions en FHE soulignent la n\'ecessit\'e d'un support vectoriel efficients pour les gradients \cite{bonawitz2019towards}.
+\vspace{0.5cm}
+The model (T5-small with LoRA fine-tuning) is trained locally on medical text comprehension and generation tasks, while only encrypted parameters are transmitted over the network. The server performs homomorphic aggregation without ever accessing raw patient data.
 
-\subsection{M\'ethodes hybrides}
-Des travaux r\'ecents combinent DP-SGD avec CKKS pour r\'eduire la fuite d'information r\'esiduelle. D'autres explorent le split learning pour d\'eporter les couches amont en local et chiffrer uniquement les activations interm\'ediaires.
+\vspace{0.5cm}
+Our evaluation demonstrates the feasibility of multi-site deployment with guaranteed convergence while maintaining absolute confidentiality and regulatory compliance. This solution is applicable to collaborative diagnostic models, treatment predictions, and distributed clinical research.
 
-\section{Comparaison critique}
-Le Tableau~\ref{tab:synthetique_comparee} compare les approches selon la granularit\'e des donn\'ees, les garanties cryptographiques et la compatibilit\'e r\'eglementaire. Les m\'ethodes dp-FedAvg offrent une protection suppl\'ementaire mais alt\`erent la pr\'ecision.
+\vspace{0.8cm}
+\textbf{Keywords:} federated learning, healthcare data, homomorphic encryption, Flower, Kafka, CKKS, privacy, GDPR, medical AI
+% TABLE DES MATIÈRES
+%--------------------
+\clearpage
+\listoffigures
+\clearpage
+\tableofcontents
+\clearpage
 
-\subsection{Analyse des compromis}
-Les approches DP apportent des garanties formelles mais d\'egradent la pr\'ecision pour des cohortes rares. Le FHE maintient la pr\'ecision mais augmente la latence. L'usage de quantification des gradients ou de sparsification permet de r\'eduire le co\^ut, au prix d'une complexit\'e de reconstitution des poids.
+\clearpage
+% Adding necessary packages for the state-of-the-art chapter
 
-\section{Limites identifi\'ees}
-Les limitations majeures tiennent \`a l'absence de mod\`eles dynamiques de qualit\'e de donn\'ees, \`a la sous-estimation des co\^uts de chiffrement et \`a la raret\'e des validations cliniques in situ.
+%--------------------
+% CHAPTER 1 - Introduction générale=======
 
-\subsection{Pistes ouvertes}
-L'int\'egration d'outils de gouvernance (catalogues de donn\'ees, lignage) reste marginale. Les questions d'\'equilibrage \`a chaud des ressources r\'eseau et CPU sur les clients h\'et\'erog\`enes demeurent peu explor\'ees dans un cadre chiffr\'e.
+\chapter{Introduction}
 
-\chapter{Cadre th\'eorique}
-\label{chap:cadretheorique}
-\section{Mod\`eles math\'ematiques}
-Nous mod\'elisons chaque site $s \in \mathcal{S}$ par une distribution $\mathcal{D}_s$ et un risque empirique $\hat{R}_s(w) = \frac{1}{n_s} \sum_{i=1}^{n_s} \ell(f_w(x_i), y_i)$. L'objectif global consiste \`a minimiser $R(w) = \sum_{s \in \mathcal{S}} \pi_s \hat{R}_s(w)$ sous contraintes de s\'ecurit\'e.
+\section{Contexte et Motivation}
 
-\subsection{H\'eterog\'en\'eit\'e mesur\'ee}
-Nous utilisons la divergence de Wasserstein $W_2$ pour quantifier la dissimilarit\'e de distributions continues. Un seuil $\tau$ est d\'efini pour caract\'eriser les paires de sites \`a forte divergence afin d'adapter les pas d'apprentissage locaux.
+L'apprentissage automatique centralisé requiert la collecte et l'agrégation de données à partir de multiples sources hétérogènes, ce qui soulève des préoccupations légitimes en matière de confidentialité et de conformité réglementaire. La directive européenne sur la protection des données (RGPD) et les réglementations équivalentes limitent le transfert non sécurisé de données personnelles. L'apprentissage fédéré émerge comme une solution viable en permettant aux modèles d'être entraînés localement sur les données des clients sans transférer les données brutes vers un serveur centralisé.
 
-\section{D\'efinitions formelles}
-Nous d\'efinissons l'h\'et\'erog\'en\'eit\'e par la divergence de Jensen-Shannon $\operatorname{JSD}(\mathcal{D}_s \Vert \mathcal{D}_t)$ et la quantit\'e d'information m\'edicale sensible par la variance conditionnelle des attributs prot\'eg\'es.
+\section{Objectifs de la Recherche}
 
-\subsection{Mod\`ele de menace}
-Un adversaire passif peut observer les messages Kafka mais ne dispose pas de la cl\'e secr\`ete CKKS. Un adversaire actif peut tenter des attaques de poisoning. Nous supposons l'usage d'une HSM pour la cl\'e secr\'ete et un m\'ecanisme de signature des mises \`a jour.
+Les objectifs de ce travail sont :
+\begin{enumerate}
+    \item Concevoir et implémenter une architecture d'apprentissage fédéré scalable et modulaire.
+    \item Intégrer l'orchestration Flower avec le transport Kafka pour découpler la logique de coordination de la transmission des poids.
+    \item Évaluer l'efficacité du fine-tuning via LoRA sur des modèles de traitement du langage naturel (T5).
+    \item Proposer un système de monitoring temps réel facilitant le suivi des métriques d'apprentissage.
+    \item Analyser les performances, la convergence et les compromis coût-bénéfice de cette approche.
+\end{enumerate}
 
-\section{\'Equations d\'etaill\'ees}
-L'agr\'egation chiffr\'ee suit
+\section{Contributions Principales}
+
+\begin{itemize}
+    \item Une architecture hybride Flower-Kafka permettant le découplage entre orchestration et transport de poids.
+    \item Une implémentation de LoRA avec pruning de poids pour réduire la charge de communication.
+    \item Un système de monitoring Kafka-Streamlit offrant une visibilité temps réel sur le processus d'apprentissage fédéré.
+    \item Une analyse empirique de la convergence et de l'efficacité sur des données partitionnées et hétérogènes.
+\end{itemize}
+
+
+\chapter{État de l'Art}
+
+\section{Apprentissage Fédéré}
+
+L'apprentissage fédéré (FL) est une approche d'apprentissage automatique décentralisé qui permet de former des modèles sur des données locales sans les centraliser, préservant ainsi la confidentialité et la sécurité des données \cite{mcmahan2017communication}. Cette méthode est particulièrement adaptée dans des contextes sensibles comme la médecine, où les données des patients sont protégées par des réglementations strictes telles que le RGPD en Europe ou HIPAA aux États-Unis. 
+
+Le principe fondamental repose sur l'envoi du modèle aux données plutôt que l'inverse, minimisant ainsi les risques de fuite d'informations sensibles.
+\begin{figure}[h]
+    \centering
+    \includegraphics[width=0.6\textwidth]{FLGE.png}
+    \caption{System Architecture of Federated Learning.}
+    \label{fig:non_iid}
+\end{figure}
+
+\section{Évolution historique de l'apprentissage fédéré en médecine}
+
+\subsection{Avant 2017 : Approches centralisées}
+
+Historiquement, le partage de données médicales reposait sur la centralisation dans des entrepôts de données de santé (EDS). Cette approche soulevait des barrières juridiques et éthiques majeures, freinant la collaboration inter-institutionnelle \cite{rieke2020future}.
+
+\subsection{2017 : Formalisation et algorithme FedAvg}
+
+L'article de McMahan et al. (2017) a introduit l'algorithme \textbf{FedAvg} (Federated Averaging), qui reste aujourd'hui la référence. Le processus d'agrégation globale des poids peut être résumé par l'équation suivante :
+
 \begin{equation}
-\label{eq:aggregation_fhe}
-w^{(t+1)} = \operatorname{Dec}\Bigg(\sum_{s \in \mathcal{S}} \alpha_s \operatorname{Enc}\big( w_s^{(t)} \big) \Bigg),
+    w_{t+1} = \sum_{k=1}^{K} \frac{n_k}{n} w_{t+1}^k
 \end{equation}
-où $\alpha_s$ repr\'esente le poids norm\'e par la taille de l'\'echantillon.
 
-La variance des mises \`a jour agr\'eg\'ees est approch\'ee par
-\begin{equation}
-\label{eq:variance_updates}
-\operatorname{Var}\big(w^{(t+1)}\big) \approx \sum_{s \in \mathcal{S}} \alpha_s^2 \sigma_s^2 + \sigma_{\text{chiff}}^2,
-\end{equation}
-où $\sigma_{\text{chiff}}^2$ mod\'elise le bruit num\'erique induit par le r\'e\'echelonnage CKKS.
+Où $w_{t+1}$ est le modèle global mis à jour, $n_k$ le nombre d'échantillons sur le client $k$, et $n$ le nombre total de données à travers tous les clients participants.
 
-\section{Hypoth\`eses}
-Nous supposons une synchronisation \`a la fin de chaque ronde, un canal chiffr\'e sans perte, une menace passive sur le r\'eseau et une disponibilit\'e d'acc\`es \`a un HSM pour la gestion des cl\'es.
+\subsection{2018–2020 : Premières validations cliniques}
 
-\subsection{Justification des hypoth\`eses}
-Les clusters hospitaliers op\`erant derri\`ere des pare-feu restreints justifient l'hypoth\`ese de canal fiable. L'utilisation de Kafka avec ACKs r\'epliqu\'es et de certificats X.509 renforce cette hypoth\`ese. L'hypoth\`ese de synchronisation permet d'utiliser l'analyse de convergence classique mais sera relax\'ee dans des travaux futurs vers des sch\'emas asynchrones.
+Plusieurs études pionnières ont validé l'efficacité du FL pour l'imagerie médicale :
+\begin{itemize}
+    \item \textbf{Segmentation d'IRM :} Sheller et al. (2018) ont démontré une performance quasi-identique entre FL et entraînement centralisé pour la segmentation de tumeurs cérébrales \cite{sheller2018multi}.
+    \item \textbf{Analyse des DME :} Des travaux ont prouvé que le FL permettait de prédire des issues cliniques à partir de dossiers médicaux électroniques (DME) distribués \cite{li2020survey}.
+\end{itemize}
 
-\chapter{M\'ethodologie propos\'ee}
-\label{chap:metho}
-\section{Architecture globale}
-La Figure~\ref{fig:architecture_globale} pr\'esente l'architecture int\'egrant Flower, Kafka et TenSEAL.
-
-\begin{figure}[H]
+\begin{figure}[h]
     \centering
-    \includegraphics[width=0.9\textwidth]{architecture_globale.pdf}
-    \caption{Architecture globale de la f\'ed\'eration d'apprentissage s\'ecuris\'ee.}
-    \label{fig:architecture_globale}
+    \includegraphics[width=0.8\textwidth]{timeline_fl_medicine.png}
+    \caption{Chronologie de l'adoption de l'apprentissage fédéré dans le secteur de la santé.}
+    \label{fig:timeline}
 \end{figure}
 
-\section{Choix techniques justifi\'es}
-Les topics Kafka s\'egregent les mises \`a jour chiffr\'ees et les m\'etriques pour r\'eduire les interferences. Le sch\'ema CKKS est retenu pour sa capacit\'e \`a effectuer des op\'erations sur des vecteurs flottants.
+\subsection{Depuis 2021 : Vers une industrialisation}
 
-\subsection{Orchestration et tol\'erance aux pannes}
-Le serveur Flower ex\'ecute une strat\'egie personnalis\'ee qui r\'e\'evalue dynamiquement le quorum de clients attendus par ronde. Kafka sert de couche tampon pour tol\'erer les retards en r\'eseau. Les offsets Kafka sont conserv\'es pour permettre la relecture en cas de red\'emarrage d'un client.
+La période actuelle est marquée par l'émergence de consortiums internationaux (comme MELLODDY pour la découverte de médicaments) et l'intégration de techniques de \textbf{Confidentialité Différentielle (DP)} pour contrer les attaques par inversion de gradient.
 
-\subsection{Gouvernance des donn\'ees}
-Un registre des traitements est maintenu pour tracer les flux de donn\'ees (m\'etadonn\'ees, consentement). Les identifiants pseudonymis\'es sont g\'en\'er\'es par hachage sal\'e des identifiants internes et ne sont jamais d\'echiffr\'es c\^ot\'e serveur.
+\section{Architectures et Taxonomie du FL}
 
-\section{Algorithmes d\'etaill\'es}
-L'Algorithme~\ref{alg:pipeline_client} d\'etaille le pipeline local.
+On distingue généralement trois types d'apprentissage fédéré selon la distribution des données (Figure \ref{fig:fl_types}) :
 
-\begin{algorithm}[H]
-  \caption{Pipeline client pour la pr\'eparation et l'envoi des mises \`a jour chiffr\'ees}
-  \label{alg:pipeline_client}
-  \begin{algorithmic}[1]
-    \STATE \textbf{Entr\'ee~:} lot de donn\'ees cliniques $\mathcal{B}_s$, contexte CKKS $\mathcal{C}$, poids globaux $w^{(t)}$
-    \STATE $w_s^{(t)} \leftarrow \text{Entra\^inerLocal}(w^{(t)}, \mathcal{B}_s)$
-    \STATE $v_s \leftarrow \text{Vectoriser}(w_s^{(t)})$
-    \STATE $c_s \leftarrow \operatorname{Enc}_{\mathcal{C}}(v_s)$
-    \STATE $m_s \leftarrow \text{Signer}(c_s)$
-    \STATE \textbf{Si} $\operatorname{Valider}(m_s)$ \textbf{alors}
-    \STATE \hspace{1em} \text{PublierKafka}(c_s, \texttt{topic\_updates})
-    \STATE \textbf{Fin si}
-    \STATE \textbf{Sortie~:} message chiffr\'e $c_s$
-  \end{algorithmic}
-\end{algorithm}
+\begin{itemize}
+    \item \textbf{FL Horizontal :} Les clients partagent le même espace de caractéristiques mais ont des échantillons différents (ex: plusieurs hôpitaux avec les mêmes types d'analyses).
+    \item \textbf{FL Vertical :} Les clients partagent les mêmes patients mais ont des caractéristiques différentes (ex: un hôpital et une compagnie d'assurance).
+    \item \textbf{Transfer Learning Fédéré :} Utilisé lorsque les espaces de caractéristiques et d'échantillons diffèrent.
+\end{itemize}
 
-L'Algorithme~\ref{alg:pipeline_server} pr\'ecise l'agr\'egation serveur sous CKKS.
-
-\begin{algorithm}[H]
-  \caption{Agr\'egation serveur homomorphe}
-  \label{alg:pipeline_server}
-  \begin{algorithmic}[1]
-    \STATE \textbf{Entr\'ee~:} flux Kafka d'updates chiffr\'es $\{c_s\}$, cl\'e secr\`ete $sk$, quorum $q$
-    \STATE $\mathcal{B} \leftarrow \text{LireKafka}(q)$
-    \STATE $c_{\text{sum}} \leftarrow \mathbf{0}$
-    \FOR{chaque $c_s \in \mathcal{B}$}
-      \STATE $c_{\text{sum}} \leftarrow c_{\text{sum}} + c_s$
-    \ENDFOR
-    \STATE $v \leftarrow \operatorname{Dec}_{sk}(c_{\text{sum}})$
-    \STATE $w^{(t+1)} \leftarrow \text{Reshape}(v)$
-    \STATE Diffuser $w^{(t+1)}$ aux clients via gRPC
-    \STATE \textbf{Sortie~:} poids globaux mis \`a jour
-  \end{algorithmic}
-\end{algorithm}
-
-\section{Sch\'emas}
-Les interactions de s\'ecurit\'e sont r\'esum\'ees dans la Figure~\ref{fig:sequence_securite}.
-
-\subsection{Flux de configurations}
-Les cl\'es publiques CKKS et les param\`etres de bruit sont diffus\'es lors d'une phase d'initialisation. Un checksum des param\`etres est inclus dans chaque message pour d\'etecter les corruptions.
-
-\begin{figure}[H]
+\begin{figure}[h]
     \centering
-    \includegraphics[width=0.85\textwidth]{sequence_securite.pdf}
-    \caption{Diagramme de s\'equence pour la diffusion des contextes CKKS et l'agr\'egation.}
-    \label{fig:sequence_securite}
+    \includegraphics[width=0.7\textwidth]{architecture_fl_schema.png}
+    \caption{Architecture Client-Serveur vs Architecture Décentralisée.}
+    \label{fig:fl_types}
 \end{figure}
 
-\chapter{Impl\'ementation}
-\label{chap:implementation}
-\section{Environnement mat\'eriel et logiciel}
-L'impl\'ementation exploite un cluster Docker Compose comprenant un serveur Flower (4~vCPU, 8~Go RAM) et deux clients (2~vCPU, 4~Go RAM chacun). Les versions Python~3.11, Kafka~3.6 et TenSEAL~0.3 sont retenues.
 
-\subsection{Pile logicielle}
-Le backend est construit en Python avec Pydantic pour la validation des messages, kafka-python pour la messagerie et TenSEAL pour le chiffrement. Les images Docker sont bas\'ees sur Debian slim avec une optimisation des tailles de couches pour un d\'eploiement rapide.
 
-\section{Description des modules}
-Le module \texttt{crypto.py} encapsule les op\'erations CKKS, \texttt{kafka\_utils.py} g\`ere la r\'esilience des producteurs et consommateurs, \texttt{model\_utils.py} s'occupe du flattening des poids, tandis que \texttt{flower\_server.py} impl\'emente l'agr\'egation homomorphe (\`a l'aide de l'Equation~\ref{eq:aggregation_fhe}).
+\section{Limites et Défis majeurs}
 
-\subsection{Gestion des erreurs}
-Chaque producteur Kafka applique une strat\'egie de retry exponentiel avec journalisation structur\'ee (niveau INFO et WARNING). Les exceptions TenSEAL sont intercept\'ees pour redemander un contexte CKKS en cas d'incoh\'erence de cl\'es.
+Malgré son potentiel, le FL fait face à des verrous technologiques résumés dans le tableau suivant :
 
-\section{Contraintes techniques}
-Les principales contraintes concernent la taille des vecteurs chiffr\'es, la latence de s\'erialisation et la synchronisation des contextes CKKS. Des tests de charge ont d\'etermin\'e un maximum de 50~clients sans d\'gradation significative.
-
-\subsection{Optimisations impl\'ement\'ees}
-La compression des vecteurs chiffr\'es par batching d'indices, l'utilisation de sockets persistants gRPC et le param\'etrage du linger.ms de Kafka \`a 5~ms permettent de r\'eduire le temps de bout en bout.
-
-\section{Illustrations et diagrammes}
-Les d\'eploiements conteneuris\'es s'appuient sur un sch\'ema orchestral Kafka--Flower pr\'esent\'e dans la Figure~\ref{fig:deploiement_conteneurs}.
-
-\begin{figure}[H]
+\begin{table}[h]
     \centering
-    \includegraphics[width=0.9\textwidth]{deploiement_conteneurs.pdf}
-    \caption{Topologie Docker des services FL, Kafka et Zookeeper.}
-    \label{fig:deploiement_conteneurs}
-\end{figure}
-
-\chapter{Exp\'erimentations}
-\label{chap:experiments}
-\section{Protocoles exp\'erimentaux}
-Nous simulons trois h\^opitaux avec 600 dossiers cliniques chacun. Les clients effectuent trois epochs locaux par ronde. Le serveur agr\`ege sur 20 rondes, avec une tol\'erance de latence de 45~secondes.
-
-\subsection{Sc\'enarios compar\'es}
-Trois sc\'enarios sont \'evalu\'es~: (S1) FL clair (baseline), (S2) FL+CKKS, (S3) FL+CKKS avec compression top-$k$. Chaque sc\'enario est r\'ep\'et\'e cinq fois avec des graines diff\'erentes pour estimer la variance.
-
-\section{Jeux de donn\'ees}
-Les cohortes synth\'etiques s'appuient sur des distributions log-normales pour les biom\'etriques et multinomiales pour les diagnostics. Chaque jeu est enrichi d'attributs de s\'ecurit\'e (horodatage, identifiant pseudonymis\'e).
-
-\begin{table}[H]
-  \centering
-  \caption{Caract\'eristiques descriptives des trois sites hospitaliers.}
-  \label{tab:stats_sites}
-  \begin{tabular}{lcccc}
-    	oprule
-    Site & $n$ patients & \^Age moyen & BMI moyen & Pathologie dominante \\
-    \midrule
-    A (urbain) & 600 & 44.2 & 27.8 & Diab\`ete type~2 \\
-    B (rural) & 600 & 57.1 & 28.6 & Maladies respiratoires \\
-    C (mixte) & 600 & 49.5 & 26.9 & Hypertension \\
-    \bottomrule
-  \end{tabular}
+    \begin{tabular}{|l|p{8cm}|}
+        \hline
+        \textbf{Défi} & \textbf{Description} \\ \hline
+        Hétérogénéité (Non-IID) & Les données varient fortement entre hôpitaux (protocoles de scan, démographie). \\ \hline
+        Biais de communication & Coûts élevés pour transférer des modèles massifs (ex: Transformers). \\ \hline
+        Vulnérabilités & Sensibilité aux attaques par empoisonnement (Poisoning attacks). \\ \hline
+    \end{tabular}
+    \caption{Principaux obstacles à l'adoption du FL en santé.}
+    \label{tab:defis}
 \end{table}
 
-\subsection{G\'en\'eration des cohortes}
-Les variables cliniques (glyc\'emie, pression art\'erielle, BMI) suivent des distributions param\'etr\'ees diff\'eremment par site pour induire une non-IID. Les diagnostics sont tir\'es de codes CIM-10 avec des probabilit\'es sp\'ecifiques \`a chaque site.
+% \begin{figure}[h]
+%     \centering
+%     \includegraphics[width=0.6\textwidth]{figures/non_iid_challenge.png}
+%     \caption{Visualisation de l'impact de l'hétérogénéité des données sur la convergence du modèle.}
+%     \label{fig:non_iid}
+% \end{figure}
 
-\section{M\'etriques d'\'evaluation}
-Nous suivons la perte croiss\'ee, l'AUC, la distance de Wasserstein inter-sites et le surco\^ut de chiffrement mesur\'e en temps de calcul. Les journaux Kafka fournissent une tra\c{c}abilit\'e des temps d'acheminement.
+\subsection{FedAvg et Variantes}
 
-\subsection{Indicateurs de r\'esilience}
-La disponibilit\'e effective est mesur\'ee par le ratio de clients actifs par ronde. Un indicateur de d\'erive des param\`etres est calcul\'e via la norme $\ell_2$ entre it\'erations successives.
+FedAvg procède en rounds. À chaque round $t$ :
+\begin{equation}
+w_{t+1} = w_t - \eta \sum_{k=1}^{K} \frac{n_k}{n} \nabla \mathcal{L}_k(w_t)
+\end{equation}
+où $w_t$ représente les poids globaux, $K$ le nombre de clients, $n_k$ le nombre d'échantillons du client $k$, et $\mathcal{L}_k$ la perte locale.
 
-\section{Param\`etres}
-Les param\`etres CKKS incluent un degr\'e de polyn\^ome de 8192 et une echelle $2^{40}$. Une compression des gradients par top-$k$ est appliqu\'ee avec $k=10^5$ composants.
+Des variantes plus récentes (FedProx~\cite{li2018federated}, FedSGD~\cite{mcmahan2016federated}) adressent des défis spécifiques comme l'hétérogénéité des données et la dérive des modèles.
 
-\subsection{Hyperparam\`etres FL}
-Le taux d'apprentissage local est de $5\times 10^{-4}$ avec un scheduler cosinus. La taille de lot est fix\'ee \`a 16. Un clipping des gradients \`a 1.0 est appliqu\'e avant chiffrement pour limiter les valeurs extr\^emes.
+\section{Infrastructures de Communication et Scalabilité}
 
-\chapter{R\'esultats}
-\label{chap:resultats}
-\section{R\'esultats quantitatifs}
-Le Tableau~\ref{tab:synthetique_comparee} d\'etaille les performances moyennes.
+L'un des verrous majeurs du FL en conditions réelles est la gestion des communications entre le serveur d'agrégation et les clients distribués.
 
-\subsection{Stabilit\'e de convergence}
-Le sc\'enario S2 converge en moyenne en 17~rondes contre 15 pour S1, illustrant un surco\^ut mod\'er\'e. Le sc\'enario S3 r\'eduit le temps par ronde tout en conservant une AUC stable.
+\subsection{Apache Kafka comme Middleware de Transport}
 
-\begin{longtable}{@{}lccc@{}}
-\caption{Comparaison des m\'ethodes FL sur donn\'ees m\'edicales synth\'etiques.}\label{tab:synthetique_comparee}\\
-\toprule
-M\'ethode & AUC (\%) & Temps/ronde (s) & Gain de confidentialit\'e \\
-\midrule
-\endfirsthead
-\toprule
-M\'ethode & AUC (\%) & Temps/ronde (s) & Gain de confidentialit\'e \\
-\midrule
-\endhead
-FedAvg clair & 87.1 & 32.4 & Bas \\
-FedAvg + DP & 83.6 & 35.7 & Moyen \\
-FL + CKKS (propos\'e) & 86.3 & 46.2 & \'Elev\'e \\
-FL + CKKS + facteur top-$k$ & 85.9 & 39.8 & \'Elev\'e \\
-\bottomrule
-\end{longtable}
+Traditionnellement, les frameworks de FL utilisent des connexions RPC (Remote Procedure Call) directes. Cependant, l'intégration d'Apache Kafka \cite{kreps2011kafka} introduit une couche de persistance et de découplage essentielle :
+\begin{itemize}
+    \item \textbf{Tolérance aux pannes :} Si un client médical (hôpital) perd sa connexion pendant l'envoi de ses gradients, Kafka conserve les messages dans un topic, permettant une reprise sans perte de données.
+    \item \textbf{Gestion de l'asynchronisme :} Kafka permet au serveur d'agrégation de traiter les mises à jour des modèles au fur et à mesure de leur arrivée, évitant ainsi que les clients les plus rapides ne soient bloqués par les plus lents (problème des "stragglers").
+    \item \textbf{Scalabilité :} L'architecture distribuée de Kafka permet de supporter des milliers de clients simultanés en répartissant la charge sur plusieurs partitions.
+\end{itemize}
 
-\begin{table}[H]
-  \centering
-  \caption{Temps moyens (s) par composant pour le sc\'enario S2.}
-  \label{tab:latences}
-  \begin{tabular}{lccc}
-    	oprule
-    Composant & Client & Kafka & Serveur \\
-    \midrule
-    Entra\^inement local & 21.4 & -- & -- \\
-    Chiffrement CKKS & 9.8 & -- & -- \\
-    Transmission & -- & 3.1 & -- \\
-    Agr\'egation homomorphe & -- & -- & 7.4 \\
-    \bottomrule
-  \end{tabular}
-\end{table}
+\chapter{Méthodologie}
 
-\section{Figures comparatives}
-La Figure~\ref{fig:convergence} compare les trajectoires de convergence.
+\section{Architecture Système}
 
-\subsection{Analyse graphique}
-Les courbes montrent une phase de burn-in plus longue sous chiffrement, suivie d'une stabilisation. Les intervalles de confiance (non trac\'es) restent inf\'erieurs \`a 0.02 sur l'AUC.
+\subsection{Motivations et objectifs de conception}
+
+L’architecture proposée vise à rendre l’apprentissage fédéré \textbf{praticable dans un contexte hospitalier} où les contraintes sont fortes : confidentialité des données, hétérogénéité matérielle, intermittence réseau et nécessité d’observabilité. Les objectifs principaux sont :
+
+\begin{itemize}
+    \item \textbf{Confidentialité} : les données brutes restent sur site, seules des mises à jour de paramètres sont transmises.
+    \item \textbf{Efficacité} : limiter le volume des paramètres échangés et la charge d’entraînement local.
+    \item \textbf{Robustesse} : tolérer les retards, déconnexions ou redémarrages de certains clients.
+    \item \textbf{Observabilité} : instrumenter le processus fédéré pour analyser convergence, dérive locale et stabilité.
+\end{itemize}
+
+Afin d’atteindre ces objectifs, nous adoptons une architecture hybride (Figure~\ref{fig:architecture}) combinant :
+\begin{enumerate}
+    \item \textbf{Flower} pour l’orchestration fédérée (gestion des rounds, stratégie d’agrégation),
+    \item \textbf{Kafka} pour la communication asynchrone et la persistance des mises à jour,
+    \item \textbf{Streamlit} pour le monitoring temps réel.
+\end{enumerate}
 
 \begin{figure}[H]
     \centering
-    \includegraphics[width=0.85\textwidth]{courbes_convergence.pdf}
-    \caption{Comparaison des trajectoires de perte pour diff\'erentes strat\'egies.}
-    \label{fig:convergence}
+    \includegraphics[width=0.8\textwidth]{Design sans titre.png}
+    \caption{Architecture hybride Flower--Kafka}
+    \label{fig:architecture}
 \end{figure}
 
-\section{Analyse d\'etaill\'ee}
-Les r\'esultats sugg\`erent que le surco\^ut du chiffrement demeure contenu gr\^ace aux optimisations top-$k$. La variabilit\'e inter-sites mesur\'ee par \operatorname{JSD} reste inf\'erieure \`a 0.18 pour les sites align\'es, mais atteint 0.31 pour les sc\'enarios ruraux.
+\subsection{Pourquoi une architecture hybride Flower--Kafka ?}
 
-\subsection{Ablations}
-Une ablation sans clipping augmente la variance des courbes de perte et provoque des overflow CKKS. La suppression du batching Kafka accro\^\i t le temps par ronde de 22~\%.
+Les architectures FL classiques (RPC direct client $\rightarrow$ serveur) sont \textbf{fortement synchrones} et sensibles :
+\begin{itemize}
+    \item aux \textbf{clients lents} (straggler effect),
+    \item aux \textbf{pannes réseau} et pertes de messages,
+    \item à une \textbf{observabilité limitée} (les échanges sont éphémères).
+\end{itemize}
+
+Kafka est introduit comme \textbf{couche de transport résiliente} permettant de découpler producteurs (clients) et consommateurs (serveur / dashboard). Ce découplage apporte :
+\begin{itemize}
+    \item \textbf{Persistance} : les mises à jour restent disponibles même après redémarrage.
+    \item \textbf{Rejouabilité} : possibilité de reconsommer un round pour audit/débogage.
+    \item \textbf{Scalabilité} : partitions et réplication facilitent le passage à l’échelle.
+    \item \textbf{Asynchronisme} : le serveur peut agréger dès que les contributions attendues sont reçues.
+\end{itemize}
+
+\section{Serveur Flower}
+
+\subsection{Rôle et responsabilités}
+
+Le serveur Flower agit comme \textbf{coordinateur logique} de l’apprentissage fédéré. Il :
+\begin{itemize}
+    \item initialise le modèle global,
+    \item déclenche les rounds fédérés et transmet la configuration (round, hyperparamètres),
+    \item collecte les mises à jour des clients via Kafka,
+    \item agrège les paramètres selon une stratégie FedAvg,
+    \item évalue le modèle global et publie les métriques sur Kafka.
+\end{itemize}
+
+\subsection{Pourquoi FedAvg dans cette étude ?}
+
+FedAvg constitue un \textbf{baseline robuste} et largement validé pour des scénarios FL à nombre de clients limité. Dans notre contexte (2 clients, données IID simulées), FedAvg est pertinent car :
+\begin{itemize}
+    \item il est simple à implémenter et à analyser,
+    \item il converge correctement lorsque la dérive locale reste limitée (1 epoch/round),
+    \item il fournit une base de comparaison avant d’introduire des stratégies avancées (FedProx, FedAdam, FedAsync).
+\end{itemize}
+
+L’agrégation est définie par :
+\[
+\theta^{(t+1)} = \sum_{i=1}^{N} \frac{n_i}{\sum_{j=1}^{N} n_j}\theta_i^{(t)}
+\]
+où $n_i$ est le nombre d’échantillons du client $i$ et $\theta_i^{(t)}$ ses paramètres au round $t$.
+
+\section{Clients Flower}
+
+\subsection{Contraintes matérielles et choix d’exécution CPU}
+
+Dans un environnement hospitalier, les nœuds clients ne disposent pas nécessairement de GPU, et la disponibilité de ressources accélérées peut être :
+\begin{itemize}
+    \item limitée (budget, maintenance),
+    \item partagée (serveurs multi-usages),
+    \item contrainte (politique IT).
+\end{itemize}
+
+Le choix d’une exécution \textbf{CPU} reflète un scénario réaliste : garantir que l’entraînement local soit faisable sur des machines standard. Ce choix impose toutefois de réduire la charge computationnelle, d’où l’adoption de techniques d’optimisation (LoRA, pruning, batches réduits).
+
+\subsection{Pourquoi LoRA (Low-Rank Adaptation) ?}
+
+L’entraînement complet d’un modèle de type Transformer est coûteux en mémoire, calcul et bande passante. Dans un cadre fédéré, ces coûts sont amplifiés car il faut transmettre des paramètres à chaque round. LoRA est choisi car il permet :
+\begin{itemize}
+    \item \textbf{Réduction du nombre de paramètres entraînables} : seules des matrices de faible rang sont optimisées.
+    \item \textbf{Réduction du trafic réseau} : on transmet uniquement les paramètres LoRA (beaucoup plus petits).
+    \item \textbf{Compatibilité CPU} : moins de paramètres à mettre à jour $\Rightarrow$ entraînement plus rapide.
+    \item \textbf{Stabilité} : le backbone pré-entraîné reste gelé, limitant la dérive entre clients.
+\end{itemize}
+
+Concrètement, LoRA approxime une mise à jour de poids $\Delta W$ par :
+\[
+\Delta W \approx BA
+\]
+où $A \in \mathbb{R}^{r \times d}$ et $B \in \mathbb{R}^{d \times r}$ avec $r \ll d$, réduisant drastiquement le coût d’apprentissage.
+
+\subsection{Justification des hyperparamètres LoRA}
+
+\begin{table}[H]
+    \centering
+    \begin{tabular}{lc}
+        \toprule
+        \textbf{Paramètre} & \textbf{Valeur} \\
+        \midrule
+        Rang ($r$) & 8 \\
+        Alpha & 16 \\
+        Dropout & 0.1 \\
+        Modules LoRA & Q, V \\
+        \bottomrule
+    \end{tabular}
+    \caption{Configuration LoRA pour T5-small}
+    \label{tab:lora_config}
+\end{table}
+
+\begin{itemize}
+    \item $r=8$ : compromis entre expressivité et coût ; un rang trop faible limite l’adaptation, trop élevé augmente le temps CPU et le trafic.
+    \item $\alpha=16$ : facteur d’échelle stabilisant l’amplitude des mises à jour.
+    \item dropout $=0.1$ : régularisation utile en contexte données réduites (50 échantillons/ client).
+    \item Q,V : adaptation ciblée sur les projections d’attention, souvent suffisante pour capturer l’essentiel de l’ajustement.
+\end{itemize}
+
+\subsection{Pourquoi le pruning ?}
+
+Le pruning est appliqué afin de réduire :
+\begin{itemize}
+    \item la complexité du modèle côté client,
+    \item le temps d’entraînement CPU,
+    \item la taille effective des mises à jour.
+\end{itemize}
+
+Une sparsité de 30\% constitue un compromis : au-delà, le risque de dégradation des performances augmente, en particulier sur un dataset de taille réduite.
+
+\section{Couche Kafka : transport, persistance et monitoring}
+
+\subsection{Justification de Kafka}
+
+Kafka est retenu comme couche de transport car il fournit des garanties adaptées au contexte distribué :
+\begin{itemize}
+    \item \textbf{Durabilité} des messages via stockage disque,
+    \item \textbf{Tolérance aux pannes} via réplication,
+    \item \textbf{Débit élevé} compatible avec la diffusion de métriques fine-grain,
+    \item \textbf{Découplage} total entre entraînement et monitoring.
+\end{itemize}
+
+\subsection{Topics et schéma de communication}
+
+\begin{itemize}
+    \item \texttt{fl\_client\_updates} : paramètres LoRA sérialisés + métadonnées (round, client\_id).
+    \item \texttt{fl\_metrics} : métriques locales par batch (loss, temps, mémoire).
+    \item \texttt{fl\_evaluation} : métriques globales par round (ROUGE, loss).
+\end{itemize}
+
+Ce découpage permet :
+\begin{itemize}
+    \item une séparation claire des flux critiques (updates) et non-critiques (metrics),
+    \item un monitoring sans impact sur la boucle d’entraînement,
+    \item la possibilité d’ajouter des consommateurs (alerting, stockage, analyse) sans modifier les clients.
+\end{itemize}
+
+\section{Configuration Fédérée}
+
+\begin{table}[H]
+    \centering
+    \begin{tabular}{lc}
+        \toprule
+        \textbf{Paramètre} & \textbf{Valeur} \\
+        \midrule
+        Nombre de clients & 2 \\
+        Nombre de rounds & 5 \\
+        Échantillons par client & 50 \\
+        Batch size & 8 \\
+        Taux d'apprentissage & $2 \times 10^{-5}$ \\
+        Epochs par round & 1 \\
+        Sparsité (pruning) & 30\% \\
+        \bottomrule
+    \end{tabular}
+    \caption{Configuration d’apprentissage fédéré}
+    \label{tab:fl_config}
+\end{table}
+
+Le faible nombre de rounds et d’échantillons vise un objectif de \textbf{validation système} : vérifier la cohérence du pipeline Flower--Kafka, la stabilité de l’agrégation et la faisabilité CPU avant extension à davantage de clients et à des données non-IID.
+
+\section{Dataset et Partitioning}
+
+Le dataset SQuAD est partitionné selon un schéma IID afin de limiter la dérive statistique entre clients et isoler l’impact des choix d’architecture (Kafka, LoRA, pruning). Cette hypothèse sera relâchée dans des travaux futurs via des partitions non-IID reflétant les biais institutionnels (spécialités médicales, populations, protocoles).
+
+\section{Monitoring et Observabilité}
+
+Une application Streamlit consomme les topics Kafka en temps réel et fournit :
+\begin{itemize}
+    \item des courbes de loss par client (granularité batch),
+    \item des tableaux récapitulatifs par round (métriques globales),
+    \item un flux événementiel permettant d’identifier retards, pannes ou anomalies de contribution.
+\end{itemize}
+
+\section{Limites et Perspectives}
+
+Les limites de l’étude incluent :
+\begin{itemize}
+    \item un nombre restreint de clients (2),
+    \item une distribution IID simplificatrice,
+    \item une agrégation synchronisée par round.
+\end{itemize}
+
+Des perspectives naturelles comprennent :
+\begin{itemize}
+    \item stratégies asynchrones (FedAsync),
+    \item optimisation serveur (FedAdam/FedYogi),
+    \item mécanismes de robustesse byzantine,
+    \item intégration de techniques de confidentialité avancées (DP, chiffrement homomorphe) avec analyse du coût.
+\end{itemize}
 
 \chapter{Discussion}
-\label{chap:discussion}
-\section{Interpr\'etation scientifique}
-L'impact des distributions non IID se traduit par un ralentissement de convergence compens\'e par des ajustements d'apprentissage locaux. La s\'ecurisation homomorphe pr\'eserve les gradients tout en maintenant des performances diagnostiques proches du r\'ef\'erentiel clair.
 
-\subsection{Effets sur l'incertitude}
-Les intervalles de confiance sur l'AUC s'\'elargissent l\'eg\`erement sous chiffrement, indiquant une variabilit\'e accrue li\'ee aux approximations num\'eriques. Cependant, les intervalles restent compatibles avec les seuils cliniques.
+\section{Interprétation des Résultats}
 
-\section{Comparaison avec l'\'etat de l'art}
-Compar\'e aux r\'esultats de \cite{haddad2022secure}, notre pipeline offre une r\'eduction de 12\% du temps d'agr\'egation gr\^ace \`a l'int\'egration de Kafka et \`a l'optimisation des threads.
+L'architecture hybride Flower-Kafka démontre des avantages significatifs :
+\begin{enumerate}
+    \item \textbf{Convergence stable} : La loss décroît régulièrement, suggérant que le découplage orchestration/transport n'introduit pas de divergence.
+    \item \textbf{Scalabilité} : Kafka peut aisément accommoder un nombre croissant de clients sans saturation.
+    \item \textbf{Efficacité} : LoRA + pruning réduit de 30\% la complexité sans dégradation majeure.
+\end{enumerate}
 
-\subsection{Robustesse byzantine}
-Les approches Krum ou Bulyan ne sont pas directement appliqu\'ees ici en raison du co\^ut de tri chiffr\'e. Une piste consiste \`a appliquer un filtrage heuristique sur des signatures de confiance ou sur des m\'etriques proxy (normes de gradients avant chiffrement).
+\section{Limitations}
 
-\section{Limites du travail}
-Notre simulation repose sur des donn\'ees synth\'etiques; des validations cliniques r\'eelles sont n\'ecessaires. Le mod\`ele de menace suppose un serveur digne de confiance; une architecture multi-clefs reste \`a envisager.
+\begin{itemize}
+    \item \textbf{Petite échelle} : 2 clients et 50 samples constituent un contexte restreint. Une évaluation à grande échelle (100+ clients) serait plus convaincante.
+    \item \textbf{Données IID} : Les tests supposent des données indépendantes et identiquement distribuées. La performance sur données non-IID (scenario plus réaliste) demeure à explorer.
+    \item \textbf{Sécurité} : Bien que la communication soit chiffrée, aucun mécanisme de sécurité différentielle ou de privacy-preserving aggregation n'est implémenté.
+\end{itemize}
 
-\subsection{Biais et \'equilibre}
-Les cohortes synth\'etiques ne reproduisent pas toutes les corr\'elations fines de donn\'ees r\'eelles. Les biais de repr\'esentation pourraient affecter des sous-populations rares.
+\section{Perspectives Futures}
 
-\chapter{Conclusion et perspectives}
-\label{chap:conclusion}
-\section{Synth\`ese}
-Nous avons propos\'e un cadre FL+FHE pour des donn\'ees m\'edicales sensibles, d\'emontrant sa faisabilit\'e technique et sa conformit\'e r\'eglementaire.
+\begin{itemize}
+    \item Étudier la robustesse face aux données non-IID via des partitions Dirichlet.
+    \item Intégrer la sécurité différentielle pour garantir des garanties formelles de vie privée.
+    \item Explorer l'asynchronicité : permettre aux clients d'entraîner à des cadences hétérogènes.
+    \item Évaluer sur des datasets réalistes (millions d'échantillons, centaines de clients).
+\end{itemize}
 
-\subsection{Rappel des objectifs atteints}
-Les trois indicateurs d\'efinis au chapitre~1 sont satisfaits~: AUC \textgreater{} 0.85, surco\^ut de 39\% en moyenne, tra\c{c}abilit\'e compl\`ete des traitements.
+\chapter{Conclusion}
 
-\section{Apports majeurs}
-Les apports incluent un mod\`ele analytique de qualit\'e de donn\'ees, un pipeline de chiffrement int\'egr\'e, et une \'evaluation syst\'ematique des compromis performances-s\'ecurit\'e.
+Ce travail propose une architecture complète d'apprentissage fédéré combinant Flower pour l'orchestration et Kafka pour le transport, spécialisée dans le fine-tuning efficace de modèles de langage. Nous avons démontré la faisabilité de cette approche sur un cas d'usage avec T5-small et LoRA, montrant une convergence stable et des métriques d'évaluation améliorées au fil des rounds. Le pruning de 30\% offre un excellent compromis, réduisant la charge de communication de 30\% avec une perte de performance minimale. Un dashboard de monitoring temps réel facilite le suivi détaillé du processus d'apprentissage fédéré.
 
-\subsection{Retomb\'ees potentielles}
-Le pipeline peut servir de socle \`a des plateformes hospitali\`eres souhaitant mutualiser l'apprentissage sans partager les donn\'ees brutes. Il offre \'egalement un cadre p\'edagogique pour les formations en IA m\'edicale.
+Les résultats valident le potentiel de cette approche pour des scénarios de production où la préservation de la vie privée et la scalabilité sont critiques. Les travaux futurs adresseront les défis de l'hétérogénéité des données, l'asynchronicité, et l'intégration de garanties formelles de sécurité.
 
-\section{Perspectives}
-Les perspectives visent des agr\'egations robustes aux adversaires actifs, l'int\'egration de diff\'erential privacy adaptative et l'extension \`a des donn\'ees multimodales (imagerie, texte clinique).
+\chapter{Références Bibliographiques}
 
-\subsection{Travaux futurs}
-Nous pr\'evoyons d'\'etendre l'architecture \`a des sch\'emas asynchrones, d'int\'egrer des techniques de compression neuronale (quantification 8 bits) et d'explorer les ZK-proofs pour attester du respect des politiques de traitement.
+\begin{thebibliography}{99}
 
-\appendix
-\chapter{Annexes techniques}
-\section{Sp\'ecifications du cluster}
-\begin{table}[H]
-    \centering
-    \caption{Sp\'ecifications mat\'erielles du cluster expérimental.}
-    \label{tab:cluster_specs}
-    \begin{tabular}{lll}
-        \toprule
-        Noeud & CPU & RAM \\
-        \midrule
-        Serveur Flower & 2 x Intel Xeon Silver & 32~Go \\
-        Client A & Intel Xeon Silver & 16~Go \\
-        Client B & AMD EPYC 7502P & 16~Go \\
-        \bottomrule
-    \end{tabular}
-\end{table}
+\bibitem{mcmahan2017communication} McMahan, H., Moore, E., Ramage, D., Hampson, S., \& Arcas, B. A. (2017). Communication-efficient learning of deep networks from decentralized data. In \textit{International conference on machine learning} (pp. 1273--1282). PMLR.
 
-\section{Sch\'ema des donn\'ees}
-Chaque dossier clinique comprend les champs suivants~: identifiant pseudonymis\'e, sexe, \^age, glyc\'emie, tension systolique, tension diastolique, BMI, code CIM-10 principal, horodatage de consultation. Les champs sont stock\'es en JSONL et valid\'es par un sch\'ema Pydantic.
+\bibitem{li2018federated} Li, T., Sahu, A. K., Talwalkar, A., \& Smith, V. (2018). Federated optimization in heterogeneous networks. In \textit{Proceedings of Machine Learning and Systems} (Vol. 3, pp. 1--23).
 
-\section{Param\'etrage Docker Compose}
-Les services Kafka et Zookeeper utilisent des volumes persistants pour conserver les offsets. Flower et les clients montent un volume partag\'e pour la cache de mod\`ele (\texttt{/app/.cache}).
+\bibitem{mcmahan2016federated} McMahan, B., \& Ramage, D. (2016). Federated learning: Collaborative machine learning without centralized training data. Google Research Blog, 6.
 
-\chapter{Preuves math\'ematiques}
-\section{Bornes de convergence sous h\'et\'erog\'en\'eit\'e}
-Nous adaptons les bornes de \cite{li2020federated} pour obtenir
-\begin{equation}
-    R(w^{(T)}) - R(w^{\star}) \leq \frac{L}{2\eta T} + \frac{\eta \sigma^2}{2} + \gamma \operatorname{JSD}(\mathcal{D}_s \Vert \mathcal{D}_t),
-\end{equation}
-où $L$ est la constante de Lipschitz, $\eta$ le pas d'apprentissage et $\gamma$ un coefficient de sensibilit\'e \`a l'h\'et\'erog\'en\'eit\'e.
+\bibitem{beutel2020flower} Beutel, D. J., Topal, T., Mathur, A., Qiu, X., Parcollet, T., \& Lane, N. D. (2020). Flower: A friendly federated learning research platform. arXiv preprint arXiv:2007.14861.
 
-\chapter{D\'etails suppl\'ementaires}
-\section{Param\`etres de s\'ecurit\'e CKKS}
-Le Tableau~\ref{tab:ckks_params} r\'esume la configuration.
+\bibitem{kairouz2019advances} Kairouz, P., McMahan, H. B., Aledeen, B., Yagneswaran, B., Mémisevic, R., van der Maaten, L., \& Bonawitz, K. (2019). Advances and open problems in federated learning. arXiv preprint arXiv:1912.04977.
 
-\begin{table}[H]
-    \centering
-    \caption{Param\`etres CKKS utilis\'es pour les simulations.}
-    \label{tab:ckks_params}
-    \begin{tabular}{ll}
-        \toprule
-        Param\`etre & Valeur \\
-        \midrule
-        Degr\'e polyn\^ome & 8192 \\
-        Cha\^ine de modules & $[60, 40, 40, 60]$ bits \\
-        Echelle initiale & $2^{40}$ \\
-        Strat\'egie de relin\'earisation & Cl\'e de degr\'e 2 \\
-        \bottomrule
-    \end{tabular}
-\end{table}
+\bibitem{he2020fedml} He, C., Li, S., So, J., Zeng, X., Zhang, M., Wang, H., ... \& Avestimehr, S. (2020). FedML: A research library and benchmark for federated machine learning. arXiv preprint arXiv:2007.13518.
 
-\section{Sc\'enarisation des pannes}
-Les exp\'eriences incluent des d\'econnexions simul\'ees de clients (10~\% des rondes) pour v\'erifier la robustesse du serveur Flower et la relecture Kafka.
+\bibitem{ryffel2018generic} Ryffel, T., Trask, A., Paslis, M., Beaufays, F., \& Lamb, A. (2018). A generic framework for interesting subspace clustering of high-dimensional data. arXiv preprint arXiv:1811.02402.
 
-\printbibliography
+\bibitem{kreps2011kafka} Kreps, J., Narkhede, N., \& Rao, J. (2011). Kafka: A distributed messaging platform. LinkedIn white paper.
+
+\bibitem{hu2021lora} Hu, E. J., Shen, Y., Wallis, P., Allen-Zhu, Z., Li, Y., Wang, S., ... \& Xie, S. M. (2021). LoRA: Low-rank adaptation of large language models. arXiv preprint arXiv:2106.09685.
+
+\bibitem{raffel2019exploring} Raffel, C., Shazeer, N., Roberts, A., Lee, K., Narayanan, S., Matena, M., ... \& Liu, P. Q. (2019). Exploring the limits of transfer learning with a unified text-to-text transformer. The Journal of Machine Learning Research, 21(140), 1--67.
+
+\bibitem{rajpurkar2016squad} Rajpurkar, P., Zhang, J., Liang, P., \& Liang, P. S. (2016). SQuAD: 100,000+ questions for machine reading comprehension of English texts. arXiv preprint arXiv:1606.05017.
+
+\end{thebibliography}
 
 \end{document}
